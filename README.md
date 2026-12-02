@@ -21,6 +21,28 @@ cd contract-copilot
 
 - `server.mjs` + `src/`：可运行的原型（前后端一体，零依赖，评审机上一键演示）
 - `backend/`：**Pod1 后端工程骨架**（HTTP 层、上传/解析、OCR Provider、任务表、测试与待填槽位），两名后端在此并行开发，见 `backend/README.md`
+- `src/pod2/server.mjs` + `src/pod2/contract.mjs` + `src/pod2/service.mjs`：**Pod2 服务（5182）**，接口按契约 v1.0 冻结，见 `docs/pod2/contract.md`
+- `tools/serve_ui.mjs`：**前端（5190）**，`/api/*`→5182、`/api/v1/*`→5180
+
+## Pod2 服务版（5182 + 5190，契约 v1.0）
+
+```powershell
+./start-pod2.ps1                 # 5182 Pod2 + 5190 前端
+./start-pod2.ps1 -WithBackend    # 再起 5180 后端（ANALYZE_MODE=remote → 5182）
+# Pod2  http://127.0.0.1:5182/health
+# 前端  http://127.0.0.1:5190/
+```
+
+| 能力 | 说明 |
+| --- | --- |
+| `POST /api/analyze` | 唯一写接口：收文本（可选 clauses），出 findings/facts/grade/report |
+| `?mode=mock` | 返回冻结 fixture（28 条 / D），前端联调不等引擎；**mock 不能当验收证据** |
+| 20s 超时 | 超预算返回 504 `ANALYSIS_TIMEOUT`，不返回半成品 |
+| requestId 幂等 | 同键同输入 10 分钟内返回同一 `runId`；同键换输入 409 |
+| 错误码 | 9 类，见 `docs/pod2/contract.md` 第 5 节 |
+| 后端接入 | 后端 `ANALYZE_MODE=remote` + `POD2_BASE_URL=http://127.0.0.1:5182`，`analysis` 原样透传 |
+
+文档与证据：`docs/pod2/contract.md`（契约）、`docs/pod2/handover.md`（交接）、`docs/pod2/acceptance.md`（验收 + 10 分钟答辩脚本）、`docs/pod2/spotcheck-10.md`（10 条人工抽检）、`docs/pod2/evidence/`（联调/后端链路/压测/抽检证据）。
 
 ## 演示脚本（5 分钟讲法）
 
@@ -47,16 +69,22 @@ contract-copilot/
 │   ├── ocr.mjs                tesseract.js 适配（缺语言包时明确降级）
 │   └── preprocess.mjs         归一化、按「第×条」切分、偏移量映射
 ├── src/pod2/                  风险识别组
+│   ├── contract.mjs           契约 v1.0：请求/响应校验、错误码、超时/幂等
+│   ├── service.mjs            服务编排：mock→real、幂等、超时、审计
+│   ├── server.mjs             5182 API：/health、/api/analyze、/api/report、/api/audit
 │   ├── kb.mjs                 RAG 检索层：中文分词 + BM25
 │   ├── agent.mjs              关键条款抽取 + 量化校验 + 规则命中
 │   ├── prompts.mjs / llm.mjs  提示词与可选大模型增强（Responses API）
 │   ├── report.mjs             避坑报告结构化生成
 │   └── trust.mjs              可信校验、PII 脱敏、审计日志
+├── backend/                   Pod1 后端骨架（5180）：上传/解析/OCR/任务表
+├── tests/pod2/                契约测试 13 项 + HTTP 测试 10 项；fixtures 为冻结响应
+├── docs/pod2/                 契约、交接、验收证据包、抽检记录、决策记录
 ├── data/kb_laws.json           法条知识库（可编辑，含 review 标记）
 ├── data/risk_rules.json        风险规则库（可编辑，27 条）
 ├── data/samples/               含坑合同（txt/pdf）、规范对照合同（txt/docx）
-├── tools/                     自测与样例生成脚本
-└── outputs/                   运行期产物：报告 .json/.md、audit.jsonl（仓库内保留界面截图与 1 份示例报告）
+├── tools/                     自测、样例生成、联调/压测/抽检脚本（含 serve_ui.mjs 前端 5190）
+└── outputs/                   运行期产物：报告 .json/.md、audit.jsonl
 \`\`\`
 
 ## 可信设计（Pod2「可信校验&隐私专员」）
@@ -89,6 +117,14 @@ node tools/selftest_pipeline.mjs    # 端到端：评级、命中数、校验结
 node tools/selftest_http.mjs        # 接口层：上传、粘贴、样例、页面
 node tools/screenshot_ui.mjs        # 用本机 Chrome 跑真实 UI 并截图到 outputs/
 node tools/make_sample_report.mjs     # 需服务在跑：生成 outputs/示例报告-含坑合同.md
+
+# Pod2 服务版（5182/5190 在跑时；后端链路需 5180 以 remote 起）
+node tests/pod2/contract.test.mjs   # 契约/fixture/幂等/超时/PII，13 项
+node tests/pod2/http.test.mjs       # 4 端点 + 6 类错误码，10 项（随机端口，不依赖 5182）
+node tools/e2e_three_links.mjs      # 5178/5182/5190 联调 + P0 差异清零，23 项
+node tools/e2e_backend_chain.mjs    # 5180 → 5182 后端链路，10 项
+node tools/bench_pod2.mjs           # 30 轮压测，P95
+node tools/spotcheck_pod2.mjs       # 抽检 10 条 AI 输出
 \`\`\`
 
 当前基线：含坑合同（PDF 与 TXT 结果一致）28 处命中、28 处通过双校验、评级 D；规范对照合同 0 命中、评级 A；非合同短文本 0 命中并提示「未识别为住房租赁合同」。

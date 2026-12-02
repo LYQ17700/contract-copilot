@@ -43,12 +43,20 @@ export function requireBundle(name) {
 }
 
 export function dependencyReport() {
-  const has = (p) => fs.existsSync(path.join(modulesRoot(), p));
+  // 依赖缺失时只降级，不抛错：/health 要能起，PDF/DOCX 走文本入参兜底。
+  let root = null;
+  try {
+    root = modulesRoot();
+  } catch {
+    return { modulesRoot: null, pdfjs: false, cmaps: false, jszip: false, tesseract: false, degraded: '缺少 pdfjs-dist/jszip，仅 TXT 与文本入参可用' };
+  }
+  const has = (p) => fs.existsSync(path.join(root, p));
   return {
-    modulesRoot: modulesRoot(),
+    modulesRoot: root,
     pdfjs: has('pdfjs-dist'),
     cmaps: has('pdfjs-dist/cmaps'),
     jszip: has('jszip'),
-    tesseract: has('tesseract.js')
+    tesseract: has('tesseract.js'),
+    degraded: null
   };
 }
