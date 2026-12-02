@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "generatedAt": "2026-12-02T10:07:43.477Z",
+    "runId": "20261202100743-fbbir",
+    "requestId": "spotcheck-1796206063366",
+    "totalFindings": 28,
+    "sampled": 10,
+    "passed": 10,
+    "verdict": "PASS"
+  },
+  "rows": [
+    {
+      "index": 1,
+      "findingId": "R-NO-PROPLICENSE@157",
+      "ruleId": "R-NO-PROPLICENSE",
+      "name": "房屋权属或建设许可不明",
+      "category": "合同效力",
+      "severity": "high",
+      "clauseHeading": "第一条 房屋情况",
+      "evidence": "无不动产权证书",
+      "plain": "这套房子没有产权证，还是房东自己打隔断改出来的。违法建筑、无规划许可的房屋不得出租，签了合同也可能被认定无效；更现实的是，一旦被查处，隔断要拆，你会被要求限期搬走。",
+      "fix": "签约前要求出示不动产权证书（或经备案的购房合同 + 授权书）与规划/消防材料；拿不出来就换房源。",
+      "citations": [
+        "《最高人民法院关于审理城镇房屋租赁合同纠纷案件具体应用法律若干问题的解释》（法释〔2009〕11号，2020年修正） 第二条｜ZLFW-2｜rule｜review=pending",
+        "《商品房屋租赁管理办法》（住房和城乡建设部令第6号） 第六条｜ZLGL-6｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第一百五十三条｜MFZ-153｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第七百二十四条｜MFZ-724｜rule｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 2,
+      "findingId": "R-LEASE-OVERTERM@176",
+      "ruleId": "R-LEASE-OVERTERM",
+      "name": "租赁期限超过二十年",
+      "category": "合同效力",
+      "severity": "mid",
+      "clauseHeading": "第二条 租赁期限",
+      "evidence": "租赁期共25年",
+      "plain": "合同写了 25 年租期。法律上限是 20 年，超过的部分直接无效——你以为锁定了 25 年的租金，实际上第 21 年之后没有任何保障。",
+      "fix": "把期限改为不超过 20 年，并约定到期续租的优先权与租金调整机制。",
+      "citations": [
+        "《中华人民共和国民法典》 第七百零五条｜MFZ-705｜rule｜review=reviewed",
+        "《住房和城乡建设部等6部门关于加强轻资产住房租赁企业监管的意见》（建房规〔2019〕2号） 三、规范租赁企业经营行为｜QYZL-2019｜bm25｜review=部门规范性文件，非法律强制性规定；违反通常产生行政监管后果，民事效力需个案判断。"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 3,
+      "findingId": "R-ANYTIME-EVICTION@214",
+      "ruleId": "R-ANYTIME-EVICTION",
+      "name": "房东可随时收回房屋",
+      "category": "解除权与占有",
+      "severity": "high",
+      "clauseHeading": "第二条 租赁期限",
+      "evidence": "甲方有权无条件收回",
+      "plain": "房东想收房就收房，还不用赔你。合法的解除要么有法定事由，要么约定明确条件并给合理期限。这条等于把「居住稳定性」全部交给对方心情。",
+      "fix": "改为「甲方非因法定或约定事由不得提前解除合同；确需解除的，应提前 30 日书面通知，退还剩余租金与押金并支付 1 个月租金的违约金」。",
+      "citations": [
+        "《中华人民共和国民法典》 第五百六十三条｜MFZ-563｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第四百九十七条｜MFZ-497｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第七百三十条｜MFZ-730｜rule｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 4,
+      "findingId": "R-NOPRIORITY-RENT@228",
+      "ruleId": "R-NOPRIORITY-RENT",
+      "name": "排除优先承租权",
+      "category": "续租与到期",
+      "severity": "mid",
+      "clauseHeading": "第二条 租赁期限",
+      "evidence": "不享有优先承租权",
+      "plain": "到期后房东可以无条件收回、不让你续租。民法典规定房屋承租人在同等条件下享有优先承租权，这条把它抹掉了。",
+      "fix": "改为「租赁期满甲方继续出租的，乙方在同等条件下享有优先承租权」。",
+      "citations": [
+        "《中华人民共和国民法典》 第七百三十四条｜MFZ-734｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第四百九十七条｜MFZ-497｜rule｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 5,
+      "findingId": "R-DEP-EXCESS@268",
+      "ruleId": "R-DEP-EXCESS",
+      "name": "押金明显超过一个月租金",
+      "category": "押金与退款",
+      "severity": "high",
+      "clauseHeading": "第三条 租金与押金",
+      "evidence": "押三付十二",
+      "plain": "你交了 3 个月租金作为押金（6000 元），远超监管文件里「一般不超过 1 个月租金」的口径。押金越多，退房时被以各种名目扣掉的钱就越多，退回来的难度也越大。",
+      "fix": "把押金压到 1 个月租金，并在合同里写清退还条件、扣减依据（须凭清单和票据）、退还期限（如验收后 7 个工作日内）。",
+      "citations": [
+        "《住房和城乡建设部等6部门关于加强轻资产住房租赁企业监管的意见》（建房规〔2019〕2号） 三、规范租赁企业经营行为｜QYZL-2019｜rule｜review=部门规范性文件，非法律强制性规定；违反通常产生行政监管后果，民事效力需个案判断。",
+        "《中华人民共和国民法典》 第五百八十六条｜MFZ-586｜rule｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 6,
+      "findingId": "R-RENT-PREPAID@268",
+      "ruleId": "R-RENT-PREPAID",
+      "name": "一次性预付租金周期过长",
+      "category": "资金安全",
+      "severity": "high",
+      "clauseHeading": "第三条 租金与押金",
+      "evidence": "押三付十二",
+      "plain": "你要一次付 12 个月租金（24000 元）。一旦运营方失联、房屋被查封或你提前退租，预付的租金就变成了「追讨无门的债权」。长租公寓暴雷时，租客是最大受害者：钱付了，房子还被新业主收回。",
+      "fix": "改为押一付一或押一付三；坚持要求把租金支付周期写短，并要求对方说明是否使用监管账户。",
+      "citations": [
+        "《住房和城乡建设部等6部门关于加强轻资产住房租赁企业监管的意见》（建房规〔2019〕2号） 三、规范租赁企业经营行为｜QYZL-2019｜rule｜review=部门规范性文件，非法律强制性规定；违反通常产生行政监管后果，民事效力需个案判断。"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 7,
+      "findingId": "R-DEP-NORETURN@328",
+      "ruleId": "R-DEP-NORETURN",
+      "name": "约定押金一律不退",
+      "category": "押金与退款",
+      "severity": "high",
+      "clauseHeading": "第三条 租金与押金",
+      "evidence": "中途退租的，押金及已付未使用租金一律不予退还",
+      "plain": "合同把押金写成了「违约金没收款」：只要你中途退租或被认为违约，几千块押金直接归房东。法律上押金是担保物，不是罚金，只有实际损失才能扣。",
+      "fix": "改为「押金在乙方结清费用、房屋及设施按清单验收无误后 X 个工作日内无息退还；有损坏的凭票据据实扣减」。",
+      "citations": [
+        "《中华人民共和国民法典》 第四百九十七条｜MFZ-497｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第五百八十五条｜MFZ-585｜rule｜review=reviewed",
+        "《中华人民共和国消费者权益保护法》 第二十六条｜XFC-26｜rule｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 8,
+      "findingId": "R-PENALTY-ASYMMETRIC@424",
+      "ruleId": "R-PENALTY-ASYMMETRIC",
+      "name": "双方违约责任明显不对等",
+      "category": "违约责任",
+      "severity": "mid",
+      "clauseHeading": "第四条 违约责任",
+      "evidence": "甲方逾期交房的，每日按人民币5元",
+      "plain": "你违约按租金的百分比罚，房东违约每天只赔几块钱。这种「一边天条、一边儿戏」的责任设计，是格式条款的典型特征。",
+      "fix": "要求双方违约金按同一标准计算（同一比例或同一金额）。",
+      "citations": [
+        "《中华人民共和国民法典》 第四百九十七条｜MFZ-497｜rule｜review=reviewed",
+        "《中华人民共和国消费者权益保护法》 第二十六条｜XFC-26｜rule｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 9,
+      "findingId": "R-NO-ENTRY-NOTICE@716",
+      "ruleId": "R-NO-ENTRY-NOTICE",
+      "name": "房东进入房屋缺乏约束",
+      "category": "居住安宁",
+      "severity": "low",
+      "clauseHeading": "第八条 甲方权利",
+      "evidence": "甲方有权在提前3日通知后进入房屋检查，并有权在租赁期内出售房屋",
+      "plain": "提前 3 天打个招呼就能进屋检查，居住安宁和隐私没有保障。合理做法是仅限紧急情形或双方约定具体时间，并禁止使用备用钥匙擅自进入。",
+      "fix": "增加「非紧急情形甲方进入房屋须提前 24 小时预约并经乙方同意，不得单独使用备用钥匙进入」。",
+      "citations": [
+        "《中华人民共和国民法典》 第一千零三十二条｜MFZ-1032｜rule｜review=reviewed",
+        "《中华人民共和国个人信息保护法》 第六条｜BHQ-6｜rule｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    },
+    {
+      "index": 10,
+      "findingId": "R-DEEMED-DELIVERY@1077",
+      "ruleId": "R-DEEMED-DELIVERY",
+      "name": "单方「寄出即视为送达」",
+      "category": "争议解决",
+      "severity": "low",
+      "clauseHeading": "第十一条 争议解决与送达",
+      "evidence": "自寄出之日起视为送达",
+      "plain": "房东往一个地址寄东西，就算通知到你了，哪怕你根本没收到。配合「随时收房」条款，你可能在不知情的情况下被解约、被算违约。",
+      "fix": "改为「以乙方实际签收或电子送达回执到达之日为送达日」，并写明双方确认的手机号与邮箱。",
+      "citations": [
+        "《中华人民共和国民法典》 第四百九十七条｜MFZ-497｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第五百六十三条｜MFZ-563｜rule｜review=reviewed",
+        "《中华人民共和国民法典》 第七百二十四条｜MFZ-724｜bm25｜review=reviewed"
+      ],
+      "checks": {
+        "quoteInText": true,
+        "offsetMatchesQuote": true,
+        "citationOk": true,
+        "plainOk": true,
+        "fixOk": true,
+        "statusOk": true,
+        "severityOk": true
+      },
+      "pass": true
+    }
+  ]
+}

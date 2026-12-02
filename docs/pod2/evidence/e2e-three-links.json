@@ -1,0 +1,296 @@
+{
+  "generatedAt": "2026-12-02T10:07:38.846Z",
+  "base": {
+    "prototype": "http://127.0.0.1:5178",
+    "service": "http://127.0.0.1:5182",
+    "ui": "http://127.0.0.1:5190"
+  },
+  "links": {
+    "prototype": {
+      "health": {
+        "status": 200,
+        "ms": 37,
+        "deps": {
+          "modulesRoot": null,
+          "pdfjs": false,
+          "cmaps": false,
+          "jszip": false,
+          "tesseract": false,
+          "degraded": "缺少 pdfjs-dist/jszip，仅 TXT 与文本入参可用"
+        },
+        "kb": 46
+      },
+      "analyze": {
+        "status": 200,
+        "ms": 99,
+        "runId": "20261202100738-gf2mt",
+        "findings": 28,
+        "grade": "D",
+        "verified": 28
+      },
+      "report": {
+        "ms": 4,
+        "chars": 12997
+      }
+    },
+    "service": {
+      "health": {
+        "status": 200,
+        "ms": 3,
+        "contract": "1.0",
+        "deps": {
+          "modulesRoot": null,
+          "pdfjs": false,
+          "cmaps": false,
+          "jszip": false,
+          "tesseract": false,
+          "degraded": "缺少 pdfjs-dist/jszip，仅 TXT 与文本入参可用"
+        },
+        "kb": 46,
+        "rules": 27
+      },
+      "analyze": {
+        "status": 200,
+        "ms": 57,
+        "runId": "20261202100739-kr77x",
+        "findings": 28,
+        "grade": "D",
+        "verified": 28,
+        "contractErrors": [],
+        "timing": {
+          "totalMs": 48,
+          "budgetMs": 20000,
+          "stages": [
+            {
+              "name": "接收文本 / 契约校验",
+              "owner": "Pod2 · Pod负责人",
+              "ms": 0
+            },
+            {
+              "name": "条款切分",
+              "owner": "Pod2 · 服务骨架",
+              "ms": 0
+            },
+            {
+              "name": "文本预处理",
+              "owner": "Pod2 · Agent",
+              "ms": 0
+            },
+            {
+              "name": "关键条款抽取 + 风险识别",
+              "owner": "Pod2 · 提示词&Agent开发",
+              "ms": 46
+            },
+            {
+              "name": "大模型补充审查（可选）",
+              "owner": "Pod2 · 提示词&Agent开发",
+              "ms": 0
+            },
+            {
+              "name": "可信校验（原文 + 法条双引用）",
+              "owner": "Pod2 · 可信校验&隐私专员",
+              "ms": 0
+            },
+            {
+              "name": "生成避坑报告",
+              "owner": "Pod2 · 报告生成工程师",
+              "ms": 2
+            }
+          ]
+        }
+      },
+      "replay": {
+        "status": 200,
+        "ms": 4,
+        "cached": true,
+        "sameRunId": true
+      },
+      "mock": {
+        "status": 200,
+        "ms": 16,
+        "mode": "mock",
+        "findings": 28
+      },
+      "report": {
+        "ms": 3,
+        "chars": 13000
+      },
+      "audit": {
+        "status": 200,
+        "hit": true,
+        "record": {
+          "runId": "20261202100739-kr77x",
+          "inputSha1": "723553d1a5088d0d6cc0c983ede4b2ccc273c2fc",
+          "findings": 28,
+          "ms": 48
+        }
+      },
+      "baseline": {
+        "clean": {
+          "findings": 0,
+          "grade": "A"
+        },
+        "nonContract": {
+          "findings": 0,
+          "grade": "?"
+        }
+      }
+    },
+    "ui": {
+      "index": {
+        "ms": 4,
+        "hasTitle": true,
+        "chars": 3523
+      },
+      "health": {
+        "status": 200,
+        "upstream": "pod2-contract-service"
+      }
+    }
+  },
+  "diffs": {
+    "p0": [],
+    "p1": [],
+    "info": [
+      "A 原型 /api/health；B 服务 /health 与 /api/health 双路径，字段多 contract/timeoutMs/uptimeSec",
+      "B 增加 schemaVersion/requestId/timing/cached 字段，A 无（P1，已在契约文档登记）",
+      "A 同源提供静态页；B 静态页拆到 5190，5182 只做 API"
+    ],
+    "comparison": {
+      "findingsA": 28,
+      "findingsB": 28,
+      "onlyA": [],
+      "onlyB": [],
+      "gradeA": "D",
+      "gradeB": "D",
+      "verifiedA": 28,
+      "verifiedB": 28,
+      "charsA": 1265,
+      "charsB": 1265
+    }
+  },
+  "checks": [
+    {
+      "name": "A /api/health 可用",
+      "ok": true,
+      "detail": "37ms"
+    },
+    {
+      "name": "A /api/analyze 返回 200",
+      "ok": true,
+      "detail": "28 条 / D / 99ms"
+    },
+    {
+      "name": "A 报告可下载",
+      "ok": true,
+      "detail": "12997 字"
+    },
+    {
+      "name": "B /health 可用且契约版本 1.0",
+      "ok": true,
+      "detail": "3ms"
+    },
+    {
+      "name": "B 依赖状态可见（PDF/DOCX 缺失时明确降级）",
+      "ok": true,
+      "detail": "false/false"
+    },
+    {
+      "name": "B /api/analyze 通过契约校验",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B 响应带 requestId/runId/timing",
+      "ok": true,
+      "detail": "total 48ms / 7 stages"
+    },
+    {
+      "name": "B requestId 幂等：同输入返回同一 runId",
+      "ok": true,
+      "detail": "4ms"
+    },
+    {
+      "name": "B mock 模式毫秒级返回且结构一致",
+      "ok": true,
+      "detail": "16ms"
+    },
+    {
+      "name": "B 报告可下载",
+      "ok": true,
+      "detail": "13000 字"
+    },
+    {
+      "name": "B 审计落库（含 requestId / inputSha1）",
+      "ok": true,
+      "detail": "20261202100739-kr77x"
+    },
+    {
+      "name": "B 空正文错误码符合契约（400 EMPTY_TEXT）",
+      "ok": true,
+      "detail": "400 EMPTY_TEXT"
+    },
+    {
+      "name": "B 契约版本错误码符合契约（400 UNSUPPORTED_SCHEMA）",
+      "ok": true,
+      "detail": "400 UNSUPPORTED_SCHEMA"
+    },
+    {
+      "name": "B 基线：规范合同 0 命中、评级 A",
+      "ok": true,
+      "detail": "0 条 / A"
+    },
+    {
+      "name": "B 基线：非租赁短文本 0 命中、评级 ?",
+      "ok": true,
+      "detail": "0 条 / ?"
+    },
+    {
+      "name": "C 页面可打开（同源 /api）",
+      "ok": true,
+      "detail": "3523 字"
+    },
+    {
+      "name": "C /api/health 经 5190 代理到 5182",
+      "ok": true,
+      "detail": "200 pod2-contract-service"
+    },
+    {
+      "name": "C /api/analyze 经代理返回契约结构",
+      "ok": true,
+      "detail": "28 条 / 56ms"
+    },
+    {
+      "name": "C 报告经代理可下载",
+      "ok": true,
+      "detail": "13000 字"
+    },
+    {
+      "name": "P0 命中条目一致（ruleId+偏移+等级+校验态）",
+      "ok": true,
+      "detail": "A 独有 0 / B 独有 0"
+    },
+    {
+      "name": "P0 评级一致",
+      "ok": true,
+      "detail": "D vs D"
+    },
+    {
+      "name": "P0 双校验通过数一致",
+      "ok": true,
+      "detail": "28 vs 28"
+    },
+    {
+      "name": "P0 报告正文一致（去掉生成时间行）",
+      "ok": true,
+      "detail": "逐字一致"
+    }
+  ],
+  "verdict": "PASS",
+  "summary": {
+    "checks": 23,
+    "passed": 23,
+    "failed": 0,
+    "p0": 0
+  }
+}

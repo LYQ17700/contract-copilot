@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-02T10:07:35.751Z",
+  "base": {
+    "backend": "http://127.0.0.1:5180",
+    "pod2": "http://127.0.0.1:5182",
+    "ui": "http://127.0.0.1:5190"
+  },
+  "checks": [
+    {
+      "name": "后端 /health 可访问",
+      "ok": true,
+      "detail": 200
+    },
+    {
+      "name": "后端已切到 remote 且指向 5182",
+      "ok": true,
+      "detail": "{\"baseUrl\":\"http://127.0.0.1:5182\",\"mode\":\"remote\"}"
+    },
+    {
+      "name": "POST /api/v1/documents 收文本 → 201",
+      "ok": true,
+      "detail": "doc_20261202100735-47ffeb"
+    },
+    {
+      "name": "POST /:id/analyze 端到端 → 200",
+      "ok": true,
+      "detail": "200 20261202100735-r30nq"
+    },
+    {
+      "name": "Pod2 真实结果透传：28 命中 / D / 28 校验",
+      "ok": true,
+      "detail": "28 条 / D / 28"
+    },
+    {
+      "name": "报告正文随链路返回",
+      "ok": true,
+      "detail": "13014 字"
+    },
+    {
+      "name": "后端步骤里出现 Pod2 风险识别",
+      "ok": true,
+      "detail": "定位文档 → 读取文件 → 提取文字 → 文本预处理 → 风险识别"
+    },
+    {
+      "name": "Pod2 侧审计能对上本次 runId",
+      "ok": true,
+      "detail": "srv-1796206055953"
+    },
+    {
+      "name": "5190 把 /api/v1/documents 代理到后端",
+      "ok": true,
+      "detail": "doc_20261202100735-47ffeb"
+    },
+    {
+      "name": "5190 代理链路也拿到 Pod2 结果",
+      "ok": true,
+      "detail": "28 条 / D"
+    }
+  ],
+  "steps": {
+    "health": {
+      "status": 200,
+      "pod2": {
+        "baseUrl": "http://127.0.0.1:5182",
+        "mode": "remote"
+      }
+    },
+    "create": {
+      "status": 201,
+      "id": "doc_20261202100735-47ffeb",
+      "deduped": false
+    },
+    "analyze": {
+      "status": 200,
+      "runId": "20261202100735-r30nq",
+      "requestId": "srv-1796206055953",
+      "grade": "D",
+      "findings": 28,
+      "verified": 28,
+      "chars": 1264,
+      "clauses": 13,
+      "steps": [
+        "定位文档/A",
+        "读取文件/A",
+        "提取文字/A",
+        "文本预处理/B",
+        "风险识别/Pod2"
+      ]
+    },
+    "audit": {
+      "runId": "20261202100735-r30nq",
+      "requestId": "srv-1796206055953",
+      "findings": 28,
+      "ms": 93
+    },
+    "proxy": {
+      "status": 200,
+      "runId": "20261202100736-yb8yq",
+      "findings": 28,
+      "grade": "D"
+    }
+  },
+  "verdict": "PASS",
+  "summary": {
+    "checks": 10,
+    "passed": 10,
+    "failed": 0
+  }
+}
