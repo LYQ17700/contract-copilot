@@ -1,0 +1,1405 @@
+{
+  "generatedAt": "2026-12-07T15:58:53.662Z",
+  "mode": "rules-only",
+  "summary": {
+    "cases": 70,
+    "falsePositives": 0,
+    "cleanCases": 25,
+    "nonLeaseCases": 10,
+    "pitfalls": 35,
+    "pitfallsHit": 35,
+    "expectedRules": 32,
+    "coveredRules": 32,
+    "missedRules": [],
+    "failed": 0
+  },
+  "rows": [
+    {
+      "id": "pos-01",
+      "kind": "lease-pitfall",
+      "focus": "押金不退 + 逾期罚息 + 维修全包",
+      "findings": 4,
+      "grade": "D",
+      "isLease": true,
+      "ruleIds": [
+        "R-DEP-EXCESS",
+        "R-DEP-NORETURN",
+        "R-PENALTY-DAILY",
+        "R-REPAIR-ALL"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-DEP-EXCESS",
+          "R-DEP-NORETURN",
+          "R-PENALTY-DAILY",
+          "R-REPAIR-ALL"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 17
+    },
+    {
+      "id": "pos-02",
+      "kind": "lease-pitfall",
+      "focus": "租期 25 年超法定上限",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-LEASE-OVERTERM"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-LEASE-OVERTERM"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 4
+    },
+    {
+      "id": "pos-03",
+      "kind": "lease-pitfall",
+      "focus": "电费加价",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-FEE-MARKUP"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-FEE-MARKUP"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-04",
+      "kind": "lease-pitfall",
+      "focus": "房东随时收房 + 无约束进入",
+      "findings": 2,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-ANYTIME-EVICTION",
+        "R-NO-ENTRY-NOTICE"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-ANYTIME-EVICTION",
+          "R-NO-ENTRY-NOTICE"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 3
+    },
+    {
+      "id": "pos-05",
+      "kind": "lease-pitfall",
+      "focus": "禁止转租并没收全部押金",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-SUBLEASE-BAN"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-SUBLEASE-BAN"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-06",
+      "kind": "lease-pitfall",
+      "focus": "租金贷 + 不可撤销征信授权",
+      "findings": 2,
+      "grade": "C",
+      "isLease": true,
+      "ruleIds": [
+        "R-PI-CREDIT-IRREVOCABLE",
+        "R-RENT-LOAN"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-RENT-LOAN",
+          "R-PI-CREDIT-IRREVOCABLE"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 3
+    },
+    {
+      "id": "pos-07",
+      "kind": "lease-pitfall",
+      "focus": "出售即自动终止 + 放弃优先购买权",
+      "findings": 2,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-NOPRIORITY-BUY",
+        "R-SELL-AUTOSTOP"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-SELL-AUTOSTOP",
+          "R-NOPRIORITY-BUY"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-08",
+      "kind": "lease-pitfall",
+      "focus": "甲方住所地管辖 + 提前退租赔全部租金",
+      "findings": 2,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-JURISDICTION",
+        "R-PENALTY-ALLRENT"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-PENALTY-ALLRENT",
+          "R-JURISDICTION"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "neg-01",
+      "kind": "lease-clean",
+      "focus": "标准整租（押一付三）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-02",
+      "kind": "lease-clean",
+      "focus": "合租单间（押一付一）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-03",
+      "kind": "lease-clean",
+      "focus": "短租公寓（3 个月）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-04",
+      "kind": "lease-clean",
+      "focus": "带家具整租（押一付三）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-05",
+      "kind": "lease-clean",
+      "focus": "老小区整租（押一付三）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-06",
+      "kind": "lease-clean",
+      "focus": "学生公寓（押一付一）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-07",
+      "kind": "lease-clean",
+      "focus": "整租带中介费说明（押一付三）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "edge-01",
+      "kind": "non-lease",
+      "focus": "项目合作协议，不应被判为租赁合同",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "edge-02",
+      "kind": "non-lease",
+      "focus": "求租需求帖，不是合同",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "edge-03",
+      "kind": "non-lease",
+      "focus": "英文租赁合同，中文规则不应误判",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "ref-pos",
+      "kind": "lease-pitfall",
+      "focus": "既有含坑样例（回归基线）",
+      "findings": 28,
+      "grade": "D",
+      "isLease": true,
+      "ruleIds": [
+        "R-ANYTIME-EVICTION",
+        "R-DEEMED-DELIVERY",
+        "R-DEP-EXCESS",
+        "R-DEP-NORETURN",
+        "R-FEE-MARKUP",
+        "R-JURISDICTION",
+        "R-LEASE-OVERTERM",
+        "R-MISSING-CLAUSE",
+        "R-NO-ENTRY-NOTICE",
+        "R-NO-PROPLICENSE",
+        "R-NOPRIORITY-RENT",
+        "R-PENALTY-ALLRENT",
+        "R-PENALTY-ASYMMETRIC",
+        "R-PENALTY-DAILY",
+        "R-PI-CREDIT-IRREVOCABLE",
+        "R-PI-OVERCOLLECT",
+        "R-RENT-LOAN",
+        "R-RENT-PREPAID",
+        "R-REPAIR-ALL",
+        "R-REPAIR-NODUTY",
+        "R-SAFETY-NOEXIT",
+        "R-SELFHELP-UTIL",
+        "R-SELL-AUTOSTOP",
+        "R-STANDARD-NOEXPLAIN",
+        "R-SUBLEASE-BAN",
+        "R-WAIVE-RESCESSION"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-DEP-EXCESS",
+          "R-RENT-PREPAID",
+          "R-LEASE-OVERTERM",
+          "R-PENALTY-DAILY",
+          "R-FEE-MARKUP"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 35
+    },
+    {
+      "id": "ref-neg",
+      "kind": "lease-clean",
+      "focus": "既有规范样例（回归基线）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-09",
+      "kind": "lease-pitfall",
+      "focus": "租金每年递增 8%，涨幅写死",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-RENT-INCREASE"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-RENT-INCREASE"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-10",
+      "kind": "lease-pitfall",
+      "focus": "押金要 30 天后退还",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-DEPOSIT-REFUND-DELAY"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-DEPOSIT-REFUND-DELAY"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-11",
+      "kind": "lease-pitfall",
+      "focus": "提前解约要提前 90 天通知",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-RECESSION-NOTICE"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-RECESSION-NOTICE"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-12",
+      "kind": "lease-pitfall",
+      "focus": "提前退租赔三个月租金",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-PENALTY-MONTHS"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-PENALTY-MONTHS"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-13",
+      "kind": "lease-pitfall",
+      "focus": "要求提前 30 天交下期租金",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-PAY-AHEAD"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-PAY-AHEAD"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-14",
+      "kind": "lease-pitfall",
+      "focus": "报修后 20 天才修",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-REPAIR-DELAY"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-REPAIR-DELAY"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-15",
+      "kind": "lease-pitfall",
+      "focus": "到期自动续租一年",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-AUTO-RENEW"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-AUTO-RENEW"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-16",
+      "kind": "lease-pitfall",
+      "focus": "最终解释权归甲方",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-INTERPRETATION"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-INTERPRETATION"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-08",
+      "kind": "lease-clean",
+      "focus": "整租一年（长文，9 项必备条款齐全）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-09",
+      "kind": "lease-clean",
+      "focus": "合租次卧（长文）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-10",
+      "kind": "lease-clean",
+      "focus": "品牌公寓（长文）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-11",
+      "kind": "lease-clean",
+      "focus": "短租三个月（长文）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-12",
+      "kind": "lease-clean",
+      "focus": "学生公寓（长文）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-13",
+      "kind": "lease-clean",
+      "focus": "两年期 + 明确涨幅上限 5%（边界值不应触发）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-14",
+      "kind": "lease-clean",
+      "focus": "老小区简装（长文）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-15",
+      "kind": "lease-clean",
+      "focus": "带车位整租（长文）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-16",
+      "kind": "lease-clean",
+      "focus": "长租两年押一付一（长文）",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-17",
+      "kind": "lease-clean",
+      "focus": "短篇：季付",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-18",
+      "kind": "lease-clean",
+      "focus": "短篇：押一付三",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-19",
+      "kind": "lease-clean",
+      "focus": "短篇：押一付一",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-20",
+      "kind": "lease-clean",
+      "focus": "短篇：押一付三",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-21",
+      "kind": "lease-clean",
+      "focus": "短篇：押一付一",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "neg-22",
+      "kind": "lease-clean",
+      "focus": "短篇：押一付三",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-23",
+      "kind": "lease-clean",
+      "focus": "短篇：押一付一",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "neg-24",
+      "kind": "lease-clean",
+      "focus": "短篇：半年租期",
+      "findings": 0,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-17",
+      "kind": "lease-pitfall",
+      "focus": "押金概不退还（另一种措辞）",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-DEP-NORETURN"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-DEP-NORETURN"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-18",
+      "kind": "lease-pitfall",
+      "focus": "押金为两个月租金（超一个月上限）",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-DEP-EXCESS"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-DEP-EXCESS"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-19",
+      "kind": "lease-pitfall",
+      "focus": "一次性支付全年租金",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-RENT-PREPAID"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-RENT-PREPAID"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-20",
+      "kind": "lease-pitfall",
+      "focus": "逾期违约金每日 1%",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-PENALTY-DAILY"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-PENALTY-DAILY"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-21",
+      "kind": "lease-pitfall",
+      "focus": "提前退租赔剩余全部租金（另一措辞）",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-PENALTY-ALLRENT"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-PENALTY-ALLRENT"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-22",
+      "kind": "lease-pitfall",
+      "focus": "双方违约责任明显不对等",
+      "findings": 2,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-PENALTY-ASYMMETRIC",
+        "R-PENALTY-DAILY"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-PENALTY-ASYMMETRIC",
+          "R-PENALTY-DAILY"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 3
+    },
+    {
+      "id": "pos-23",
+      "kind": "lease-pitfall",
+      "focus": "一切修缮费用由承租人负担",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-REPAIR-ALL"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-REPAIR-ALL"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-24",
+      "kind": "lease-pitfall",
+      "focus": "免除房东维修义务",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-REPAIR-NODUTY"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-REPAIR-NODUTY"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-25",
+      "kind": "lease-pitfall",
+      "focus": "危及安全仍不得解约",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-SAFETY-NOEXIT"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-SAFETY-NOEXIT"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-26",
+      "kind": "lease-pitfall",
+      "focus": "自建加建房、未取得规划许可",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-NO-PROPLICENSE"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-NO-PROPLICENSE"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-27",
+      "kind": "lease-pitfall",
+      "focus": "排除买卖不破租赁",
+      "findings": 1,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-SELL-AUTOSTOP"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-SELL-AUTOSTOP"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-28",
+      "kind": "lease-pitfall",
+      "focus": "放弃优先购买权 + 不通知出售",
+      "findings": 1,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-NOPRIORITY-BUY"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-NOPRIORITY-BUY"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "pos-29",
+      "kind": "lease-pitfall",
+      "focus": "不享有优先承租权 + 最终解释权",
+      "findings": 2,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-INTERPRETATION",
+        "R-NOPRIORITY-RENT"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-NOPRIORITY-RENT",
+          "R-INTERPRETATION"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-30",
+      "kind": "lease-pitfall",
+      "focus": "随时收回且无需担责 + 到期自动续租",
+      "findings": 2,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-ANYTIME-EVICTION",
+        "R-AUTO-RENEW"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-ANYTIME-EVICTION",
+          "R-AUTO-RENEW"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-31",
+      "kind": "lease-pitfall",
+      "focus": "停水停电换锁 + 无约束进入",
+      "findings": 2,
+      "grade": "B",
+      "isLease": true,
+      "ruleIds": [
+        "R-NO-ENTRY-NOTICE",
+        "R-SELFHELP-UTIL"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-SELFHELP-UTIL",
+          "R-NO-ENTRY-NOTICE"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-32",
+      "kind": "lease-pitfall",
+      "focus": "电费 1.2 元/度 + 要求提前 30 天付租",
+      "findings": 2,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-FEE-MARKUP",
+        "R-PAY-AHEAD"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-FEE-MARKUP",
+          "R-PAY-AHEAD"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-33",
+      "kind": "lease-pitfall",
+      "focus": "不可撤销征信授权 + 过度收集个人信息",
+      "findings": 2,
+      "grade": "C",
+      "isLease": true,
+      "ruleIds": [
+        "R-PI-CREDIT-IRREVOCABLE",
+        "R-PI-OVERCOLLECT"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-PI-CREDIT-IRREVOCABLE",
+          "R-PI-OVERCOLLECT"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "pos-34",
+      "kind": "lease-pitfall",
+      "focus": "寄出即视为送达 + 甲方住所地管辖",
+      "findings": 2,
+      "grade": "A",
+      "isLease": true,
+      "ruleIds": [
+        "R-DEEMED-DELIVERY",
+        "R-JURISDICTION"
+      ],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [
+          "R-DEEMED-DELIVERY",
+          "R-JURISDICTION"
+        ],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "edge-04",
+      "kind": "non-lease",
+      "focus": "中介服务费说明，不是合同",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "edge-05",
+      "kind": "non-lease",
+      "focus": "车位转让协议",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 2
+    },
+    {
+      "id": "edge-06",
+      "kind": "non-lease",
+      "focus": "物业停电检修通知",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "edge-07",
+      "kind": "non-lease",
+      "focus": "合租公约（非合同）",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "edge-08",
+      "kind": "non-lease",
+      "focus": "英文 short-term rental agreement",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 1
+    },
+    {
+      "id": "edge-09",
+      "kind": "non-lease",
+      "focus": "招聘简章",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    },
+    {
+      "id": "edge-10",
+      "kind": "non-lease",
+      "focus": "空白表格残片",
+      "findings": 0,
+      "grade": "?",
+      "isLease": false,
+      "ruleIds": [],
+      "failures": [],
+      "notes": [],
+      "coverage": {
+        "hit": [],
+        "miss": []
+      },
+      "verifyRatio": 1,
+      "ms": 0
+    }
+  ]
+}

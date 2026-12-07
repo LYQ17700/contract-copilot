@@ -10,12 +10,13 @@
 
 \`\`\`powershell
 cd contract-copilot
+npm install            # 只有 PDF/DOCX 需要，纯 TXT 可跳过
 ./start.ps1            # 或直接 node server.mjs
 \`\`\`
 
 浏览器打开 <http://127.0.0.1:5178/>，点右上角任意「演示样例」按钮即可看到结果。
 
-要求：Node.js 18+（本机已满足）。PDF/DOCX 解析复用 Codex 运行时自带的 \`pdfjs-dist\` / \`jszip\`，无需 \`npm install\`。
+要求：Node.js 16+。**TXT / 粘贴文本零依赖**；**PDF/DOCX 需要先 `npm install`**（根目录已声明并装好 `pdfjs-dist@2.16` 与 `jszip`，这是与 Node 16 兼容的版本；Node 18+ 可换 pdfjs 4.x）。若依赖装在别处，用 `CONTRACT_COPILOT_NODE_MODULES` 指定目录。
 
 ## 工程结构
 
@@ -81,7 +82,7 @@ contract-copilot/
 ├── tests/pod2/                契约测试 13 项 + HTTP 测试 10 项；fixtures 为冻结响应
 ├── docs/pod2/                 契约、交接、验收证据包、抽检记录、决策记录
 ├── data/kb_laws.json           法条知识库（可编辑，含 review 标记）
-├── data/risk_rules.json        风险规则库（可编辑，27 条）
+├── data/risk_rules.json        风险规则库（可编辑，35 条）
 ├── data/samples/               含坑合同（txt/pdf）、规范对照合同（txt/docx）
 ├── tools/                     自测、样例生成、联调/压测/抽检脚本（含 serve_ui.mjs 前端 5190）
 └── outputs/                   运行期产物：报告 .json/.md、audit.jsonl
@@ -93,14 +94,21 @@ contract-copilot/
 - **防编造**：法条只能来自 \`kb_laws.json\`，引用不存在的条目会被判为未通过；原文引用做去空白逐字比对，比对不上不放行。
 - **专家复核标记**：\`review: "pending"\` 的条目在结论卡片、报告「待复核与局限」、审计日志三处同时出现，形成给法学专家的待办清单。
 - **隐私**：落盘产物对身份证号、手机号做掩码（\`maskPii\`），审计记录只保留元数据。
+- **模型只补抽，不做判定**：8 类关键条款事实（押金 / 违约金 / 维修 / 租期 / 电费 / 涨租 / 转租 / 解约）由规则优先抽取，规则抽不到的才由模型补，且**只用于展示、不参与规则命中**——避免模型幻觉直接产出带法条结论的风险项。报告与 UI 会标注每项事实的来源（规则 / 模型补抽），报告首行给出「8 类覆盖 N/8」。
+- **规则优先的结论去重**：模型结论若与规则结论落在同一条款、同一段引文上，只保留规则那条（规则有原文偏移与法条绑定），模型结论记入 mergedFrom 备查。判重看**引文位置**（重叠字符数 + 重叠占短引文的比例），不看措辞相似度——实测措辞相似度对真重复只有 0.09~0.35，用它会把不同问题误并。三个阈值都可用环境变量调（MERGE_OVERLAP / MERGE_CONTAINMENT / MERGE_SIMILARITY），每次分析的合并明细写进 stats.merged。
 
 ## 接入真实模型 / OCR（可选）
 
 \`\`\`powershell
-# 大模型（OpenAI 兼容 Responses 接口）：叠加在规则引擎之上，同样受原文校验约束
-$env:CONTRACT_COPILOT_LLM_KEY = "sk-..."
-$env:CONTRACT_COPILOT_LLM_BASE_URL = "https://api.openai.com/v1"   # 可换自建/兼容网关
-$env:CONTRACT_COPILOT_LLM_MODEL = "gpt-5.2"
+# 大模型：复制 .env.example 为 .env 后填写（.env 已在 .gitignore 中，不会提交）
+#   CONTRACT_COPILOT_LLM_KEY=sk-...
+#   CONTRACT_COPILOT_LLM_BASE_URL=https://api.deepseek.com/v1
+#   CONTRACT_COPILOT_LLM_MODEL=deepseek-chat
+#   CONTRACT_COPILOT_LLM_PROTOCOL=chat        # chat | responses | auto
+# 环境变量优先于 .env。model 选型很关键：
+#   deepseek-flash / deepseek-v4-pro 是推理模型，实测单份合同 54s+（7511 个思考 token），
+#   会直接吃穿 Pod2 的 20s 分析预算；deepseek-chat 不开思考，同一份合同约 9s / 1900 token。
+# 关掉大模型回到纯规则引擎：POD2_LLM=off node server.mjs
 node server.mjs
 
 # 图片 OCR：提供本地中文语言包即可（否则前端会明确提示降级，不会假装成功）
@@ -113,6 +121,9 @@ $env:TESSDATA_PREFIX = "C:/path/to/tessdata"   # 需包含 chi_sim.traineddata
 
 \`\`\`powershell
 node tools/selftest_pod1.mjs        # 解析链路：txt / pdf / docx
+node tools/selftest_llm.mjs         # LLM 客户端：分批/并发限流/拒答/Schema/超时/重试/降级/双协议，29 项（不出网、不需要 Key）
+node tools/corpus_check.mjs         # 语料回归：70 例正负样本，卡「规范合同 0 误报 / 非租赁 0 误判」
+node tools/selftest_merge.mjs       # 结论合并：定位/去重/规则优先/阈值可配，16 项（纯逻辑，不出网）
 node tools/selftest_pipeline.mjs    # 端到端：评级、命中数、校验结果
 node tools/selftest_http.mjs        # 接口层：上传、粘贴、样例、页面
 node tools/screenshot_ui.mjs        # 用本机 Chrome 跑真实 UI 并截图到 outputs/
@@ -128,6 +139,8 @@ node tools/spotcheck_pod2.mjs       # 抽检 10 条 AI 输出
 \`\`\`
 
 当前基线：含坑合同（PDF 与 TXT 结果一致）28 处命中、28 处通过双校验、评级 D；规范对照合同 0 命中、评级 A；非合同短文本 0 命中并提示「未识别为住房租赁合同」。
+
+> 以上是**纯规则引擎**基线（`POD2_LLM=off`）。开启大模型后会额外并入 2–4 条模型结论（模型返回 8 条，其余与规则结论重叠被去重），命中数随模型输出略有浮动，验收口径请以关闭 LLM 时为准。
 
 ## 边界与免责声明
 

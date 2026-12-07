@@ -8,6 +8,23 @@ const DATA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../d
 
 export const SEVERITY_SCORE = { high: 3.5, mid: 2, low: 1 };
 
+// 判断「这是不是一份住房租赁合同」。
+// 早期版本只要命中「租金」就算——结果中介收费说明、物业通知都被当成合同去审。
+// 现在：出现强特征（出租方/承租方/租赁合同…）直接判定；否则至少命中 2 个弱特征才算。
+const LEASE_STRONG = /(租赁合同|房屋租赁|出租方|承租方|承租人|房东)/;
+const LEASE_MARKERS = [/租赁/, /出租/, /承租/, /押金/, /房屋/, /租金/];
+
+export function looksLikeLease(text) {
+  const value = String(text || '');
+  if (LEASE_STRONG.test(value)) return true;
+  let hits = 0;
+  for (const re of LEASE_MARKERS) {
+    if (re.test(value)) hits += 1;
+    if (hits >= 2) return true;
+  }
+  return false;
+}
+
 export function loadRules() {
   return JSON.parse(fs.readFileSync(path.join(DATA, 'risk_rules.json'), 'utf8'));
 }
@@ -31,13 +48,22 @@ export function extractFacts(flow) {
   const prepay = pick(flow, [/押\s*([0-9一二三四五六七八九十两]+)\s*付\s*([0-9一二三四五六七八九十两半]+)/]);
   let depositMonths = prepay ? cnNumber(prepay.raw.match(/押\s*([0-9一二三四五六七八九十两]+)/)[1]) : null;
   let prepaidMonths = prepay ? (/[半]$/.test(prepay.raw) ? 6 : cnNumber(prepay.raw.match(/付\s*([0-9一二三四五六七八九十两半]+)/)[1])) : null;
-  const prepaidLong = pick(flow, [/一次性支付\s*(全年|一年|半年|[0-9一二三四五六七八九十]+)\s*个月?租金/]);
-  if (prepaidMonths === null && prepaidLong) {
-    const word = prepaidLong.raw.replace(/一次性支付|个月租金|\s/g, '');
-    prepaidMonths = word === '全年' || word === '一年' ? 12 : word === '半年' ? 6 : cnNumber(word);
-  }
-  const prepaidFact = prepaidMonths !== null ? { value: prepaidMonths, raw: (prepay || prepaidLong || {}).raw, index: (prepay || prepaidLong || {}).index, length: (prepay || prepaidLong || {}).length } : null;
-  const depositMonthsFact = depositMonths !== null ? { value: depositMonths, raw: prepay ? prepay.raw : depositAmount.raw, index: prepay ? prepay.index : depositAmount.index, length: prepay ? prepay.length : depositAmount.length } : null;
+  // 「押金为两个月租金」这类表述：不走「押X付Y」，要单独认
+  const depositMonthWord = pick(flow, [/押金[^。]{0,20}?(?:为|是|金额为|相当于)?\s*([0-9一二三四五六七八九十两]+)\s*个月(?:的)?租金/], cnNumber);
+  if (depositMonths === null && depositMonthWord) depositMonths = depositMonthWord.value;
+  // 一次性支付全年/半年租金：这里的「全年」不能用 cnNumber 解析，之前是死分支
+  const longPayCast = (s) => {
+    if (s === '全年' || s === '一年' || s === '十二个月') return 12;
+    if (s === '半年' || s === '六个月') return 6;
+    return cnNumber(s);
+  };
+  const prepaidLong = pick(flow, [/一次性支付\s*(全年|一年|半年|十二个月|六个月|[0-9一二三四五六七八九十]+)\s*(?:个)?月?(?:的)?租金/], longPayCast);
+  if (prepaidMonths === null && prepaidLong) prepaidMonths = prepaidLong.value;
+  const prepaidSource = prepay || prepaidLong || null;
+  const prepaidFact = prepaidMonths !== null && prepaidSource ? { value: prepaidMonths, raw: prepaidSource.raw, index: prepaidSource.index, length: prepaidSource.length } : null;
+  // 押金月数可能来自「押X付Y」「押金为N个月租金」「押金金额」三种写法，取到哪个用哪个做定位
+  const depositMonthsSource = prepay || depositMonthWord || depositAmount || null;
+  const depositMonthsFact = depositMonths !== null && depositMonthsSource ? { value: depositMonths, raw: depositMonthsSource.raw, index: depositMonthsSource.index, length: depositMonthsSource.length } : null;
   const leaseYears = pick(flow, [/租赁期(?:限)?[共计]*\s*([0-9]+|[一二三四五六七八九十两]+)\s*年/, /租期[共计]*\s*([0-9]+|[一二三四五六七八九十两]+)\s*年/]);
   const penaltyDaily = (() => {
     const pct = pick(flow, [/每逾期一日[^0-9%]{0,20}百分之\s*([0-9.]+)/, /每逾期一日[^0-9%]{0,24}?([0-9.]+)\s*%/], (v) => Number(v) / 100);
@@ -47,6 +73,58 @@ export function extractFacts(flow) {
   const landlordDaily = pick(flow, [/甲方[^。；]{0,16}(?:每日|按日|每逾期一日)[^0-9]{0,12}([0-9.]+)\s*元/], money);
   const elecPrice = pick(flow, [/电费[^0-9]{0,14}([0-9.]+)\s*元\s*[./]\s*(?:度|千瓦时|kWh)/, /电[^0-9]{0,8}([0-9.]+)\s*元\s*[./]\s*度/], money);
   const depositValue = depositMonths !== null && monthlyRent ? monthlyRent.value * depositMonths : depositAmount ? depositAmount.value : null;
+
+  // —— 以下为「规则 27→35」新增的 6 类量化事实 ——
+  // 1) 租金年涨幅：约定每年按固定比例上调
+  const rentIncrease = pick(flow, [
+    /(?:年|每年)[^0-9%]{0,10}(?:涨幅|递增|上涨|上调|增长)[^0-9%]{0,10}([0-9.]+)\s*%/,
+    /每年[^。0-9%]{0,14}([0-9.]+)\s*%/
+  ], Number);
+  // 2) 押金退还期限："押金……30日内退还"
+  const depositRefund = pick(flow, [
+    /押金[^。]{0,40}?([0-9]+)\s*(?:个工作日|工作日|日|天)内[^。]{0,16}(?:退还|返还)/,
+    /(?:退还|返还)[^。]{0,10}押金[^。]{0,24}?([0-9]+)\s*(?:个工作日|日|天)内/
+  ], Number);
+  // 3) 提前解约的通知期：两种常见语序都要认
+  const noticeA = pick(flow, [/(?:应)?提前\s*([0-9]+)\s*(?:日|天)[^。]{0,16}通知[^。]{0,16}(?:解除|退租)/], Number);
+  const noticeB = pick(flow, [/(?:解除|退租)[^。]{0,24}?提前\s*([0-9]+)\s*(?:日|天)/], Number);
+  const noticeDays = Math.max(noticeA ? noticeA.value : 0, noticeB ? noticeB.value : 0);
+  // 4) 解约违约金按月租金倍数
+  const penaltyMonths = pick(flow, [
+    /(?:支付|赔偿|承担)[^。]{0,16}?([0-9一二三四五六七八九十两]+)\s*个月(?:的)?租金[^。]{0,12}违约金/,
+    /违约金[^。]{0,16}?([0-9一二三四五六七八九十两]+)\s*个月租金/
+  ], cnNumber);
+  // 5) 要求提前支付下期租金的天数
+  const payAhead = pick(flow, [
+    /(?:应)?提前\s*([0-9]+)\s*(?:日|天)[^。]{0,16}(?:支付|交纳|预付)[^。]{0,10}(?:下期|下一期|下月|下个季度)?租金/
+  ], Number);
+  // 6) 出租人维修响应期限
+  const repairDays = pick(flow, [
+    /(?:接到|收到)[^。]{0,12}(?:通知|报修)[^。]{0,10}?([0-9]+)\s*(?:个工作日|工作日|日|天)内[^。]{0,12}(?:维修|修复|修缮)/,
+    /([0-9]+)\s*(?:个工作日|工作日|日|天)内[^。]{0,12}(?:维修|修复|修缮)/
+  ], Number);
+
+  // —— 8 类事实里原先缺失的两类：维修责任归属、转租权限 ——
+  // 维修责任：先判「全部转嫁租客」，再判「房东负责」，最后「各自承担」
+  const repairLiability = (() => {
+    if (/(维修|修缮|维护|更新)[^。；]{0,60}(均由|全部由|一律由|都由)[^。；]{0,10}(乙方|承租人)/.test(flow)) return 'tenant';
+    if (/(主体结构|屋面|防水|上下水|管道|电路|燃气)[^。；]{0,60}(乙方|承租人)(承担|负责|自费维修)/.test(flow)) return 'tenant';
+    if (/甲方[^。；]{0,12}(不承担|不负|免除)[^。；]{0,12}(维修|修缮)/.test(flow)) return 'tenant';
+    if (/(各自|双方)[^。；]{0,6}(承担|负责)[^。；]{0,10}(维修|修缮)/.test(flow)) return 'shared';
+    if (/甲方[^。；]{0,12}(负责|承担|履行)[^。；]{0,16}(维修|修缮|维护)/.test(flow)) return 'landlord';
+    if (/(维修|修缮|维护)[^。；]{0,16}(由)?甲方[^。；]{0,6}(负责|承担)/.test(flow)) return 'landlord';
+    return null;
+  })();
+
+  // 转租权限：禁止 > 需同意 > 允许
+  const subleasePolicy = (() => {
+    if (/(不得|禁止|严禁)[^。；]{0,12}(转租|转借|分租)/.test(flow)) return 'forbidden';
+    if (/(转租|转借|分租)[^。；]{0,24}(须|需|应)[^。；]{0,12}(甲方)?[^。；]{0,6}(同意|书面同意)/.test(flow)) return 'consent';
+    if (/(经|取得)[^。；]{0,10}甲方[^。；]{0,6}(书面)?同意[^。；]{0,10}(可以|方可|得)[^。；]{0,6}(转租|转借)/.test(flow)) return 'consent';
+    if (/(可以|允许|同意)[^。；]{0,10}(转租|转借)/.test(flow)) return 'allowed';
+    return null;
+  })();
+
   return {
     monthlyRent: monthlyRent ? monthlyRent.value : null,
     deposit: depositValue,
@@ -58,7 +136,15 @@ export function extractFacts(flow) {
     landlordDailyAmount: landlordDaily ? landlordDaily.value : null,
     elecPrice: elecPrice ? elecPrice.value : null,
     elecMarkupRatio: elecPrice ? Number((elecPrice.value / 0.65).toFixed(2)) : null,
-    _raw: { monthlyRent, depositAmount, prepay, prepaidFact, depositMonthsFact, leaseYears, penaltyDaily, landlordDaily, elecPrice }
+    rentIncreasePct: rentIncrease ? rentIncrease.value : null,
+    depositRefundDays: depositRefund ? depositRefund.value : null,
+    recessionNoticeDays: noticeDays || null,
+    penaltyMonths: penaltyMonths ? penaltyMonths.value : null,
+    payAheadDays: payAhead ? payAhead.value : null,
+    repairResponseDays: repairDays ? repairDays.value : null,
+    repairLiability,
+    subleasePolicy,
+    _raw: { monthlyRent, depositAmount, prepay, prepaidFact, depositMonthsFact, leaseYears, penaltyDaily, landlordDaily, elecPrice, rentIncrease, depositRefund, noticeA, noticeB, penaltyMonths, payAhead, repairDays }
   };
 }
 
@@ -108,6 +194,34 @@ function evaluateCheck(kind, params, facts) {
       const ratio = facts.penaltyDailyAmount / facts.landlordDailyAmount;
       return ratio >= 4 ? { fact: facts._raw.landlordDaily, display: { ratio: Math.round(ratio) } } : null;
     }
+    // —— 规则 27→35 新增的 6 类量化校验 ——
+    case 'rent_increase_pct':
+      return facts.rentIncreasePct !== null && facts.rentIncreasePct > params.maxPct
+        ? { fact: facts._raw.rentIncrease, display: { rent_increase_pct: facts.rentIncreasePct, max_pct: params.maxPct } }
+        : null;
+    case 'deposit_refund_days':
+      return facts.depositRefundDays !== null && facts.depositRefundDays > params.maxDays
+        ? { fact: facts._raw.depositRefund, display: { refund_days: facts.depositRefundDays, max_days: params.maxDays } }
+        : null;
+    case 'recession_notice_days': {
+      if (facts.recessionNoticeDays === null || facts.recessionNoticeDays <= params.maxDays) return null;
+      const a = facts._raw.noticeA;
+      const b = facts._raw.noticeB;
+      const fact = a && b ? (a.value >= b.value ? a : b) : a || b;
+      return { fact, display: { notice_days: facts.recessionNoticeDays, max_days: params.maxDays } };
+    }
+    case 'penalty_months':
+      return facts.penaltyMonths !== null && facts.penaltyMonths > params.maxMonths
+        ? { fact: facts._raw.penaltyMonths, display: { penalty_months: facts.penaltyMonths, max_months: params.maxMonths } }
+        : null;
+    case 'pay_ahead_days':
+      return facts.payAheadDays !== null && facts.payAheadDays > params.maxDays
+        ? { fact: facts._raw.payAhead, display: { pay_ahead_days: facts.payAheadDays, max_days: params.maxDays } }
+        : null;
+    case 'repair_response_days':
+      return facts.repairResponseDays !== null && facts.repairResponseDays > params.maxDays
+        ? { fact: facts._raw.repairDays, display: { repair_days: facts.repairResponseDays, max_days: params.maxDays } }
+        : null;
     default:
       return null;
   }
@@ -210,7 +324,8 @@ function grade(score, findings) {
   const high = findings.filter((f) => f.severity === 'high').length;
   if (high >= 4 || score >= 20) return { level: 'D', label: '高风险：不建议直接签署', color: '#c0392b' };
   if (high >= 2 || score >= 12) return { level: 'C', label: '中高风险：需重点改条款后再签', color: '#e67e22' };
-  if (score >= 5) return { level: 'B', label: '中风险：有若干需要澄清的条款', color: '#b8860b' };
+  // 只有一条高危也不能算「低风险」——这是最低限度的一致性
+  if (high >= 1 || score >= 5) return { level: 'B', label: '中风险：有若干需要澄清的条款', color: '#b8860b' };
   return { level: 'A', label: '低风险：整体较为规范', color: '#27ae60' };
 }
 

@@ -1,4 +1,5 @@
 import { kbMeta } from './kb.mjs';
+import { FACT_SPEC, REQUIRED_CATEGORIES, factDisplay, missingCategories } from './fact-spec.mjs';
 
 const SEV = { high: { label: '高', rank: 3 }, mid: { label: '中', rank: 2 }, low: { label: '低', rank: 1 } };
 
@@ -31,10 +32,17 @@ export function buildReport({ document: doc, findings, stats, facts, grade, noti
   md.push('');
   md.push('## 一、关键条款抽取');
   md.push('');
-  md.push('| 项目 | 识别结果 |');
-  md.push('| --- | --- |');
-  FACT_LABEL.forEach(([key, label]) => {
-    md.push('| ' + label + ' | ' + (facts[key] === null || facts[key] === undefined ? '未识别' : facts[key]) + ' |');
+  const missing = missingCategories(facts);
+  md.push('8 类事实覆盖：' + (REQUIRED_CATEGORIES.length - missing.length) + ' / ' + REQUIRED_CATEGORIES.length +
+    (missing.length ? '（未识别：' + missing.join('、') + '）' : '（全部识别）'));
+  md.push('');
+  md.push('| 类别 | 项目 | 识别结果 | 来源 |');
+  md.push('| --- | --- | --- | --- |');
+  FACT_SPEC.forEach((spec) => {
+    const value = facts[spec.key];
+    const known = value !== null && value !== undefined;
+    const source = known ? ((facts._source && facts._source[spec.key]) === 'ai' ? '模型补抽' : '规则') : '-';
+    md.push('| ' + spec.category + ' | ' + spec.label + ' | ' + factDisplay(spec.key, value) + ' | ' + source + ' |');
   });
   md.push('');
   md.push('## 二、风险清单（按原文顺序）');

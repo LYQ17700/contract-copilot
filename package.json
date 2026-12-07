@@ -1,0 +1,21 @@
+{
+  "name": "contract-copilot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "合同避坑助手 —— 住房租赁合同风险审查原型（5178）与 Pod2 服务（5182/5190）",
+  "engines": {
+    "node": ">=16"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "start:pod2": "node src/pod2/server.mjs",
+    "start:ui": "node tools/serve_ui.mjs",
+    "selftest:llm": "node tools/selftest_llm.mjs",
+    "selftest:merge": "node tools/selftest_merge.mjs",
+    "selftest:corpus": "node tools/corpus_check.mjs"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^2.16.105"
+  }
+}

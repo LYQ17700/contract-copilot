@@ -1,4 +1,4 @@
-﻿// Pod2 服务骨架（5182）：/health、/api/analyze、/api/report、/api/audit 等。
+// Pod2 服务骨架（5182）：/health、/api/analyze、/api/report、/api/audit 等。
 // 只做 HTTP 层：参数收敛、错误码映射、CORS、静态与只读数据接口；
 // 业务编排在 service.mjs，契约校验在 contract.mjs。
 import fs from 'node:fs';
@@ -14,6 +14,10 @@ import { llmConfig } from './llm.mjs';
 import { dependencyReport } from '../deps.mjs';
 import { parseDocument } from '../pod1/parse.mjs';
 import { ContractError, CONTRACT_VERSION, errorBody } from './contract.mjs';
+import { loadEnvFile } from '../env.mjs';
+
+// 入口负责加载 .env（项目根目录，已被 .gitignore 忽略）；模块本身只读 process.env。
+loadEnvFile();
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DATA = path.join(ROOT, 'data');
@@ -109,7 +113,7 @@ async function handleAnalyze(req, res, url) {
         throw new ContractError('POD1_PARSE_FAILED', '文件解析失败：' + error.message, '本机缺少 pdfjs-dist / jszip 时请改用文本入参，或设置 CONTRACT_COPILOT_NODE_MODULES');
       }
       if (!parsed.text || !parsed.text.trim()) throw new ContractError('EMPTY_EXTRACTION', '文件解析成功但没有文字（可能是扫描件）');
-      input = { text: parsed.text, filename: parsed.filename, clauses: parsed.clauses, requestId };
+      input = { text: parsed.text, filename: parsed.filename, clauses: parsed.clauses, requestId, pageCount: parsed.pageCount };
     } else if (textPart && textPart.data.length) {
       input = { text: textPart.data.toString('utf8'), filename: 'pasted.txt', requestId };
     } else {

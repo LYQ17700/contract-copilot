@@ -9,6 +9,10 @@ import { readAudit } from './src/pod2/trust.mjs';
 import { SYSTEM_PROMPT } from './src/pod2/prompts.mjs';
 import { llmConfig } from './src/pod2/llm.mjs';
 import { dependencyReport } from './src/deps.mjs';
+import { loadEnvFile } from './src/env.mjs';
+
+// 入口负责加载项目根目录的 .env（已被 .gitignore 忽略）。
+loadEnvFile();
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
 const WEB = path.join(ROOT, 'web');

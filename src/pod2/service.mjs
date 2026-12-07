@@ -1,4 +1,4 @@
-﻿// Pod2 服务编排层：契约校验 → 条款切分 → Agent 识别 → 可信校验 → 报告 → 审计。
+// Pod2 服务编排层：契约校验 → 条款切分 → Agent 识别 → 可信校验 → 报告 → 审计。
 // 设计要点（与 docs/pod2/contract.md 对应）：
 //   1. 不依赖 Pod1 的文件解析：入参是文本（Pod1 已把 PDF/DOCX 转成 text + clauses 后传进来）；
 //   2. mock 模式返回固定 fixture，前端/联调不等真实引擎；
@@ -7,10 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalize, splitClauses } from '../pod1/preprocess.mjs';
-import { buildFlow, analyze, loadRules, SEVERITY_SCORE } from './agent.mjs';
+import { buildFlow, analyze, loadRules, SEVERITY_SCORE, looksLikeLease } from './agent.mjs';
 import { verify, maskPii, audit, saveArtifact } from './trust.mjs';
 import { buildReport } from './report.mjs';
-import { enrich, llmConfig } from './llm.mjs';
+import { enrich, llmConfig, extractFactsWithAI } from './llm.mjs';
+import { mergeFindings, mergeNotice } from './merge.mjs';
 import { kbMeta } from './kb.mjs';
 import {
   CONTRACT_VERSION,
@@ -104,33 +105,27 @@ async function runReal(req) {
 
   let findings = ruleResult.findings;
   const llm = await mark('大模型补充审查（可选）', 'Pod2 · 提示词&Agent开发', () => enrich({ clauses, facts: ruleResult.facts, kbIds: findings.flatMap((f) => f.citations.map((c) => c.entry.id)).slice(0, 12) }));
-  if (llm.added.length) {
-    const extra = [];
-    for (const item of llm.added) {
-      const clause = clauses.find((c) => c.id === item.clauseId) || clauses[0];
-      const at = flow.indexOf(String(item.evidence || '').slice(0, 120));
-      if (at < 0) continue;
-      const span = { start: map[at], end: map[Math.min(at + String(item.evidence).length, map.length - 1)] };
-      if (findings.some((f) => Math.min(f.end, span.end) - Math.max(f.start, span.start) > 12)) continue;
-      extra.push({ ...item, clauseId: clause?.id, clauseHeading: clause?.heading, ...span });
-    }
-    findings = [...findings, ...extra].sort((a, b) => a.start - b.start);
-  }
+  // 规则 / 模型结论去重合并：同条款同风险只留一条，规则优先（阈值可配，见 merge.mjs）
+  const merged = mergeFindings({ ruleFindings: ruleResult.findings, llmFindings: llm.added, text });
+  findings = merged.findings;
 
   const trust = await mark('可信校验（原文 + 法条双引用）', 'Pod2 · 可信校验&隐私专员', async () => verify({ findings, text, facts: ruleResult.facts }));
+  // 8 类事实：规则已抽到的优先，模型只补空缺（仅展示，不参与规则判定）
+  const factsAI = await mark('关键条款抽取（模型补抽）', 'Pod2 · 提示词&Agent开发', () => extractFactsWithAI({ clauses, facts: ruleResult.facts }));
+  const facts = factsAI.facts;
   const score = Number(trust.findings.reduce((sum, f) => sum + (SEVERITY_SCORE[f.severity] || 1), 0).toFixed(1));
-  const isLease = /租赁|出租|承租|押金|租金|房屋/.test(text);
+  const isLease = looksLikeLease(text);
   const grade = isLease ? ruleResult.grade : { level: '?', label: '未识别为住房租赁合同（缺少租赁/租金/押金等要素）', color: '#6b7789' };
   const structured = /第\s*[0-9一二三四五六七八九十百两]{1,6}\s*条/.test(text) || clauses.length >= 4;
-  const notices = [llm.notice].filter(Boolean);
+  const notices = [llm.notice, mergeNotice(merged.stats, llm.model), factsAI.notice].filter(Boolean);
   if (!structured || text.replace(/\s/g, '').length < 400) {
     notices.push('未识别到租赁合同的条款结构（缺少「第×条」等编号或正文过短），已跳过「必备条款完整性」检查，避免对非合同文本产生误报。');
   }
   notices.push('结果基于规则库 + 法条检索，规则命中仅代表「值得核对」，不构成法律结论。');
 
-  const stats = { ...trust.stats, score: isLease ? score : 0 };
+  const stats = { ...trust.stats, score: isLease ? score : 0, merged: merged.stats };
   const assembled = await mark('生成避坑报告', 'Pod2 · 报告生成工程师', async () =>
-    buildReport({ document: { ...req, text, clauses, filename: req.filename, engine: 'pod2-text', charset: 'utf-8', pageCount: 1 }, findings: trust.findings, stats: { ...stats, ruleCount: loadRules().rules.length, model: llm.model }, facts: ruleResult.facts, grade, notices })
+    buildReport({ document: { ...req, text, clauses, filename: req.filename, engine: 'pod2-text', charset: 'utf-8', pageCount: req.pageCount || 1 }, findings: trust.findings, stats: { ...stats, ruleCount: loadRules().rules.length, model: llm.model }, facts, grade, notices })
   );
 
   const payload = {
@@ -144,13 +139,13 @@ async function runReal(req) {
       filename: req.filename,
       engine: 'pod2-text',
       charset: 'utf-8',
-      pageCount: 1,
+      pageCount: req.pageCount || 1,
       chars: text.length,
       clauses: clauses.map(({ id, heading, title, start, end }) => ({ id, heading, title: title || '', start, end })),
       text: maskPii(text)
     },
     findings: trust.findings.map((f) => ({ ...f, evidence: maskPii(f.evidence), plain: maskPii(f.plain), why: maskPii(f.why), fix: maskPii(f.fix) })),
-    facts: ruleResult.facts,
+    facts,
     grade,
     score: isLease ? score : 0,
     stats,

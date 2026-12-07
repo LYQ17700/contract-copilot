@@ -65,7 +65,7 @@ const isNumber = (v) => typeof v === 'number' && Number.isFinite(v);
 const isObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
 
 export function validateAnalyzeRequest(input = {}) {
-  const { text, filename, clauses, requestId, schemaVersion } = input;
+  const { text, filename, clauses, requestId, schemaVersion, pageCount } = input;
   if (schemaVersion !== undefined && schemaVersion !== CONTRACT_VERSION) {
     throw new ContractError('UNSUPPORTED_SCHEMA', `契约版本 ${schemaVersion} 不受支持，当前为 ${CONTRACT_VERSION}`);
   }
@@ -74,6 +74,10 @@ export function validateAnalyzeRequest(input = {}) {
   }
   if (filename !== undefined && filename !== null && (!isString(filename) || filename.length > 200)) {
     throw new ContractError('INVALID_REQUEST', 'filename 需为不超过 200 字的字符串');
+  }
+  // 可选：文件入口解析出的真实页数（纯文本入参时为空，按 1 页处理）
+  if (pageCount !== undefined && pageCount !== null && (!isNumber(pageCount) || pageCount < 1 || pageCount > 10000)) {
+    throw new ContractError('INVALID_REQUEST', 'pageCount 需为 1–10000 的数字');
   }
   if (!isString(text) || !text.trim()) {
     throw new ContractError('EMPTY_TEXT');
@@ -94,6 +98,7 @@ export function validateAnalyzeRequest(input = {}) {
     filename: filename || 'pasted-text.txt',
     clauses: clauses || null,
     requestId: requestId || null,
+    pageCount: isNumber(pageCount) ? Math.round(pageCount) : null,
     schemaVersion: CONTRACT_VERSION
   };
 }

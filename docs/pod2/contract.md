@@ -62,6 +62,7 @@
 | `filename` | string | 否 | ≤200 字 | 只用于报告展示；缺省 `pasted-text.txt` |
 | `text` | string | 是 | 1–200000 字 | 合同正文。空白串 → 400 `EMPTY_TEXT` |
 | `clauses` | array | 否 | 每项含 `id`/`start`/`end` | Pod1 已切好的条款；缺省由 Pod2 用同一套切分逻辑自切 |
+| `pageCount` | number | 否 | 1–10000 | 文件入口解析出的真实页数，用于报告抬头；缺省按 1 页（纯文本入参时正常缺省）。2026-12-07 增补，向后兼容 |
 
 ```json
 {

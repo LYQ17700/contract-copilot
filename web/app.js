@@ -7,17 +7,23 @@ const h = (tag, cls, text) => {
 };
 const SEV = { high: '高', mid: '中', low: '低' };
 const rank = (sev) => (sev === 'high' ? 3 : sev === 'mid' ? 2 : 1);
+// [类别, 字段, 展示名] —— 与 src/pod2/fact-spec.mjs 保持一致（浏览器脚本无打包，只能手动同步）
 const FACTS = [
-  ['monthlyRent', '月租金（元）'],
-  ['deposit', '押金（元）'],
-  ['depositMonths', '押金折合月数'],
-  ['prepaidMonths', '单次预付租金（月）'],
-  ['leaseYears', '约定租期（年）'],
-  ['penaltyDailyRate', '逾期违约金日费率'],
-  ['penaltyDailyAmount', '逾期每日金额（元）'],
-  ['landlordDailyAmount', '房东逾期每日赔付（元）'],
-  ['elecPrice', '电费单价（元/度）'],
-  ['elecMarkupRatio', '电费相对目录价倍数']
+  ['押金', 'deposit', '押金（元）'],
+  ['押金', 'depositMonths', '押金折合月数'],
+  ['押金', 'depositRefundDays', '押金退还期限（日）'],
+  ['违约金', 'penaltyDailyRate', '逾期违约金日费率'],
+  ['违约金', 'penaltyMonths', '解约违约金（月租金）'],
+  ['维修', 'repairLiability', '维修责任归属'],
+  ['维修', 'repairResponseDays', '报修后维修时限（日）'],
+  ['租期', 'leaseYears', '约定租期（年）'],
+  ['电费', 'elecPrice', '电费单价（元/度）'],
+  ['电费', 'elecMarkupRatio', '电费相对目录价倍数'],
+  ['涨租', 'rentIncreasePct', '租金年涨幅（%）'],
+  ['转租', 'subleasePolicy', '转租约定'],
+  ['解约', 'recessionNoticeDays', '提前解约通知期（日）'],
+  ['租金', 'monthlyRent', '月租金（元）'],
+  ['租金', 'prepaidMonths', '单次预付租金（月）']
 ];
 const state = { result: null, filter: 'all' };
 
@@ -48,14 +54,16 @@ function setBusy(busy, label) {
 function renderPipeline(result) {
   const list = el('pipeline');
   list.innerHTML = '';
-  result.stages.forEach((stage) => {
+  // 5178 原型把阶段放在顶层 stages；5182 契约服务放在 timing.stages。两种都要认。
+  const stages = result.stages || (result.timing && result.timing.stages) || [];
+  stages.forEach((stage) => {
     const li = h('li', 'done');
     li.appendChild(h('span', '', stage.name));
     li.appendChild(h('span', 'who', stage.owner));
     li.appendChild(h('span', 'ms', stage.ms + 'ms'));
     list.appendChild(li);
   });
-  result.notices.forEach((note) => {
+  (result.notices || []).forEach((note) => {
     const li = h('li', 'note');
     li.appendChild(h('span', '', note));
     list.appendChild(li);
@@ -221,20 +229,37 @@ function focusClause(clauseId) {
 function renderFacts(result) {
   const panel = el('panel-facts');
   panel.innerHTML = '';
-  panel.appendChild(h('p', 'empty', '由「关键条款抽取」从合同正文解析出的结构化事实，用于触发量化校验（押金月数、预付周期、违约金费率、电费加价）。'));
+  panel.appendChild(h('p', 'empty', '由「关键条款抽取」从合同正文解析出的 8 类结构化事实：押金 / 违约金 / 维修 / 租期 / 电费 / 涨租 / 转租 / 解约。规则抽到的有原文偏移，模型补抽的仅用于展示，不参与规则判定。'));
+  const facts = result.facts || {};
+  const sourceMap = facts._source || {};
   const table = h('table');
   const head = h('tr');
-  head.appendChild(h('th', '', '项目'));
-  head.appendChild(h('th', '', '识别结果'));
+  ['类别', '项目', '识别结果', '来源'].forEach((label) => head.appendChild(h('th', '', label)));
   table.appendChild(head);
   FACTS.forEach((item) => {
-    const value = result.facts[item[0]];
+    const [category, key, label] = item;
+    const value = facts[key];
+    const known = value !== null && value !== undefined;
     const row = h('tr');
-    row.appendChild(h('td', '', item[1]));
-    row.appendChild(h('td', '', value === null || value === undefined ? '未识别' : String(value)));
+    row.appendChild(h('td', '', category));
+    row.appendChild(h('td', '', label));
+    row.appendChild(h('td', '', known ? factText(key, value) : '未识别'));
+    row.appendChild(h('td', '', known ? (sourceMap[key] === 'ai' ? '模型补抽' : '规则') : '-'));
     table.appendChild(row);
   });
   panel.appendChild(table);
+}
+
+const FACT_ENUM_LABELS = {
+  repairLiability: { landlord: '甲方（房东）', tenant: '乙方（租客）', shared: '双方分担', none: '未约定' },
+  subleasePolicy: { forbidden: '禁止转租', consent: '须甲方书面同意', allowed: '允许转租', none: '未约定' }
+};
+
+function factText(key, value) {
+  const map = FACT_ENUM_LABELS[key];
+  if (map) return map[value] || String(value);
+  if (key === 'penaltyDailyRate') return Math.round(value * 1000) / 10 + '%';
+  return String(value);
 }
 
 function mdToHtml(md) {
@@ -358,7 +383,11 @@ async function submit(payload) {
       res = await fetch('/api/analyze', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text: payload.text, filename: 'pasted.txt' }) });
     }
     const data = await res.json();
-    if (!res.ok) throw new Error(data.error || '审查失败');
+    if (!res.ok) {
+      // 5178 返回 { error: "字符串" }，5182 契约返回 { error: { code, message } }
+      const detail = typeof data.error === 'string' ? data.error : (data.error && data.error.message) || '';
+      throw new Error(detail || ('服务返回 HTTP ' + res.status));
+    }
     render(data);
   } catch (error) {
     const list = el('pipeline');
