@@ -100,7 +100,8 @@ contract-copilot/
 ## 接入真实模型 / OCR（可选）
 
 \`\`\`powershell
-# 大模型：复制 .env.example 为 .env 后填写（.env 已在 .gitignore 中，不会提交）
+# 大模型：复制 .env.example 为 .env 后填写（.env 在 .gitignore 中，不会提交）
+#   仓库是公开的，因此不存放 Key —— CONTRACT_COPILOT_LLM_KEY 找项目负责人要
 #   CONTRACT_COPILOT_LLM_KEY=sk-...
 #   CONTRACT_COPILOT_LLM_BASE_URL=https://api.deepseek.com/v1
 #   CONTRACT_COPILOT_LLM_MODEL=deepseek-chat
