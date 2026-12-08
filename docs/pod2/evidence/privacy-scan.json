@@ -1,0 +1,2857 @@
+{
+  "generatedAt": "2026-12-08T03:12:05.393Z",
+  "trustVersion": "2.0",
+  "verdict": "PASS",
+  "workspace": {
+    "generatedAt": "2026-12-08T03:12:05.306Z",
+    "trustVersion": "2.0",
+    "verdict": "PASS",
+    "summary": {
+      "filesScanned": 118,
+      "piiHits": 0,
+      "disclaimerFailures": 0,
+      "forbiddenAuditKeys": 0,
+      "byCategory": {
+        "reports": {
+          "files": 59,
+          "piiHits": 0,
+          "disclaimerFailures": 0
+        },
+        "artifacts": {
+          "files": 58,
+          "piiHits": 0,
+          "disclaimerFailures": 0
+        },
+        "audits": {
+          "files": 1,
+          "piiHits": 0,
+          "forbiddenKeys": 0
+        },
+        "logs": {
+          "files": 0,
+          "piiHits": 0
+        }
+      }
+    },
+    "details": [
+      {
+        "category": "reports",
+        "file": "20261208030041-kuw18.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030041-kuw18.report.md",
+        "bytes": 35409,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030041-kuw18.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030041-kuw18.result.json",
+        "bytes": 156166,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030041-sumep.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030041-sumep.report.md",
+        "bytes": 35409,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030041-sumep.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030041-sumep.result.json",
+        "bytes": 156168,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030042-ffgir.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030042-ffgir.report.md",
+        "bytes": 35391,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030042-ffgir.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030042-ffgir.result.json",
+        "bytes": 156130,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030042-y1a68.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030042-y1a68.report.md",
+        "bytes": 2176,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030042-y1a68.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030042-y1a68.result.json",
+        "bytes": 6864,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030108-a1ayg.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030108-a1ayg.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030108-a1ayg.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030108-a1ayg.result.json",
+        "bytes": 156242,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030108-snpwl.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030108-snpwl.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030108-snpwl.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030108-snpwl.result.json",
+        "bytes": 156240,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030109-eope2.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030109-eope2.report.md",
+        "bytes": 2213,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030109-eope2.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030109-eope2.result.json",
+        "bytes": 6938,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030109-ktszf.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030109-ktszf.report.md",
+        "bytes": 35428,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030109-ktszf.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030109-ktszf.result.json",
+        "bytes": 156204,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030137-af3e0.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-af3e0.report.md",
+        "bytes": 35428,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030137-af3e0.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-af3e0.result.json",
+        "bytes": 156204,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030137-c444b.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-c444b.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030137-c444b.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-c444b.result.json",
+        "bytes": 156240,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030137-fcm0g.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-fcm0g.report.md",
+        "bytes": 2213,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030137-fcm0g.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-fcm0g.result.json",
+        "bytes": 6938,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030137-o7xja.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-o7xja.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030137-o7xja.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030137-o7xja.result.json",
+        "bytes": 156240,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030152-0hwmc.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-0hwmc.report.md",
+        "bytes": 2248,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030152-0hwmc.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-0hwmc.result.json",
+        "bytes": 6242,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030152-88kic.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-88kic.report.md",
+        "bytes": 2019,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030152-88kic.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-88kic.result.json",
+        "bytes": 11719,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030152-9hsqg.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-9hsqg.report.md",
+        "bytes": 35406,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030152-9hsqg.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-9hsqg.result.json",
+        "bytes": 159508,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030152-kpukl.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-kpukl.report.md",
+        "bytes": 35411,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030152-kpukl.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-kpukl.result.json",
+        "bytes": 156171,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030152-pw91z.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-pw91z.report.md",
+        "bytes": 35409,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030152-pw91z.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-pw91z.result.json",
+        "bytes": 156172,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030152-s6s28.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-s6s28.report.md",
+        "bytes": 35411,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030152-s6s28.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-s6s28.result.json",
+        "bytes": 156171,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030152-vvfxk.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-vvfxk.report.md",
+        "bytes": 35409,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030152-vvfxk.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030152-vvfxk.result.json",
+        "bytes": 156170,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-029zi.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-029zi.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-029zi.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-029zi.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-1qtft.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-1qtft.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-1qtft.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-1qtft.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-2whd7.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-2whd7.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-2whd7.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-2whd7.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-83ner.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-83ner.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-83ner.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-83ner.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-b0dj7.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-b0dj7.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-b0dj7.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-b0dj7.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-g10nu.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-g10nu.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-g10nu.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-g10nu.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-gk35a.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-gk35a.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-gk35a.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-gk35a.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-hqqip.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-hqqip.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-hqqip.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-hqqip.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-huzxi.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-huzxi.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-huzxi.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-huzxi.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-i1efw.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-i1efw.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-i1efw.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-i1efw.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-o4545.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-o4545.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-o4545.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-o4545.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-pqnom.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-pqnom.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-pqnom.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-pqnom.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-tttz5.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-tttz5.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-tttz5.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-tttz5.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-veigr.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-veigr.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-veigr.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-veigr.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030153-ww15s.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-ww15s.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030153-ww15s.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030153-ww15s.result.json",
+        "bytes": 156145,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-2mr6g.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-2mr6g.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-2mr6g.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-2mr6g.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-4f38g.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-4f38g.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-4f38g.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-4f38g.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-5v6j2.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-5v6j2.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-5v6j2.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-5v6j2.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-64lbb.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-64lbb.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-64lbb.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-64lbb.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-bddex.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-bddex.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-bddex.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-bddex.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-bxeot.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-bxeot.report.md",
+        "bytes": 35409,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-bxeot.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-bxeot.result.json",
+        "bytes": 156175,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-chnis.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-chnis.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-chnis.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-chnis.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-e9649.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-e9649.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-e9649.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-e9649.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-h8n1g.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-h8n1g.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-h8n1g.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-h8n1g.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-jpdk4.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-jpdk4.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-jpdk4.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-jpdk4.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-o0e2v.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-o0e2v.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-o0e2v.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-o0e2v.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-qgkpp.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-qgkpp.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-qgkpp.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-qgkpp.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-sylvm.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-sylvm.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-sylvm.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-sylvm.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-xcfdd.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-xcfdd.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-xcfdd.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-xcfdd.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-y8cf8.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-y8cf8.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-y8cf8.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-y8cf8.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030154-z5kbb.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-z5kbb.report.md",
+        "bytes": 35395,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030154-z5kbb.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030154-z5kbb.result.json",
+        "bytes": 156146,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030348-7q3u9.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-7q3u9.report.md",
+        "bytes": 2213,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030348-7q3u9.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-7q3u9.result.json",
+        "bytes": 6938,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030348-ghxek.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-ghxek.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030348-ghxek.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-ghxek.result.json",
+        "bytes": 156240,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030348-zmc1x.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-zmc1x.report.md",
+        "bytes": 35428,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030348-zmc1x.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-zmc1x.result.json",
+        "bytes": 156204,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208030348-zrung.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-zrung.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208030348-zrung.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208030348-zrung.result.json",
+        "bytes": 156242,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208031139-2ty11.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031139-2ty11.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208031139-2ty11.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031139-2ty11.result.json",
+        "bytes": 156240,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208031139-jjjr9.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031139-jjjr9.report.md",
+        "bytes": 35446,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208031139-jjjr9.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031139-jjjr9.result.json",
+        "bytes": 156242,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208031140-7fiar.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031140-7fiar.report.md",
+        "bytes": 35428,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208031140-7fiar.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031140-7fiar.result.json",
+        "bytes": 156204,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "reports",
+        "file": "20261208031140-elhmd.report.md",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031140-elhmd.report.md",
+        "bytes": 2213,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "20261208031140-elhmd.result.json",
+        "path": "D:\\contract-copilot-main\\outputs\\20261208031140-elhmd.result.json",
+        "bytes": 6938,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "audits",
+        "file": "audit.jsonl",
+        "path": "D:\\contract-copilot-main\\outputs\\audit.jsonl",
+        "bytes": 100686,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "forbiddenKeys": []
+      },
+      {
+        "category": "reports",
+        "file": "示例报告-含坑合同.md",
+        "path": "D:\\contract-copilot-main\\outputs\\示例报告-含坑合同.md",
+        "bytes": 34746,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      }
+    ]
+  },
+  "synthetic": {
+    "ok": true,
+    "runId": "20261208031205-723en",
+    "findings": 12,
+    "verified": 12,
+    "textLengthPreserved": true,
+    "offsetIntact": true,
+    "rawLeaks": [],
+    "summary": {
+      "filesScanned": 4,
+      "piiHits": 0,
+      "disclaimerFailures": 0,
+      "forbiddenAuditKeys": 0,
+      "byCategory": {
+        "reports": {
+          "files": 1,
+          "piiHits": 0,
+          "disclaimerFailures": 0
+        },
+        "artifacts": {
+          "files": 1,
+          "piiHits": 0,
+          "disclaimerFailures": 0
+        },
+        "audits": {
+          "files": 1,
+          "piiHits": 0,
+          "forbiddenKeys": 0
+        },
+        "logs": {
+          "files": 1,
+          "piiHits": 0
+        }
+      }
+    },
+    "details": [
+      {
+        "category": "audits",
+        "file": "audit.jsonl",
+        "bytes": 314,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "forbiddenKeys": []
+      },
+      {
+        "category": "logs",
+        "file": "server.log",
+        "bytes": 256,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": []
+      },
+      {
+        "category": "reports",
+        "file": "synth.report.md",
+        "bytes": 15346,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      },
+      {
+        "category": "artifacts",
+        "file": "synth.result.json",
+        "bytes": 62759,
+        "piiCount": 0,
+        "piiByType": {
+          "email": 0,
+          "idCard": 0,
+          "bankCard": 0,
+          "phone": 0,
+          "address": 0
+        },
+        "piiHits": [],
+        "disclaimer": {
+          "ok": true,
+          "hasDisclaimer": true,
+          "pendingDisclosed": true,
+          "reviewDisclosed": true,
+          "rejectedDisclosed": true,
+          "issues": []
+        }
+      }
+    ]
+  }
+}

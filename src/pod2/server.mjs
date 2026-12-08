@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { analyzeContract, serviceInfo, mockResponse } from './service.mjs';
 import { loadKb, kbMeta } from './kb.mjs';
 import { loadRules } from './agent.mjs';
-import { readAudit } from './trust.mjs';
+import { readAudit, sanitizeLog } from './trust.mjs';
 import { SYSTEM_PROMPT } from './prompts.mjs';
 import { llmConfig } from './llm.mjs';
 import { dependencyReport } from '../deps.mjs';
@@ -151,7 +151,7 @@ async function route(req, res) {
   const url = new URL(req.url, 'http://127.0.0.1');
   const t0 = Date.now();
   res.on('finish', () => {
-    console.log(`[${new Date().toISOString()}] ${req.method} ${url.pathname}${url.search} ${res.statusCode} ${Date.now() - t0}ms`);
+    console.log(sanitizeLog(`[${new Date().toISOString()}] ${req.method} ${url.pathname}${url.search} ${res.statusCode} ${Date.now() - t0}ms`));
   });
 
   if (req.method === 'OPTIONS') return send(res, 204, '');
@@ -215,10 +215,10 @@ export function createServer() {
       await route(req, res);
     } catch (error) {
       if (error instanceof ContractError) {
-        return send(res, error.status, errorBody(error.code, error.message, error.hint));
+        return send(res, error.status, errorBody(error.code, sanitizeLog(error.message), sanitizeLog(error.hint)));
       }
-      console.error(error);
-      return send(res, 500, errorBody('INTERNAL_ERROR', error.message, '查看服务端日志'));
+      console.error(sanitizeLog(error && (error.stack || error.message) ? error.stack || error.message : String(error), { singleLine: false }));
+      return send(res, 500, errorBody('INTERNAL_ERROR', sanitizeLog(error.message), '查看服务端日志'));
     }
   });
   return server;

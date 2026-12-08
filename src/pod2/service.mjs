@@ -8,7 +8,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalize, splitClauses } from '../pod1/preprocess.mjs';
 import { buildFlow, analyze, loadRules, SEVERITY_SCORE, looksLikeLease } from './agent.mjs';
-import { verify, maskPii, audit, saveArtifact } from './trust.mjs';
+import { verify, maskPii, maskPiiDeep, audit, saveArtifact, TRUST_VERSION } from './trust.mjs';
 import { buildReport } from './report.mjs';
 import { enrich, llmConfig, extractFactsWithAI } from './llm.mjs';
 import { mergeFindings, mergeNotice } from './merge.mjs';
@@ -109,11 +109,16 @@ async function runReal(req) {
   const merged = mergeFindings({ ruleFindings: ruleResult.findings, llmFindings: llm.added, text });
   findings = merged.findings;
 
-  const trust = await mark('可信校验（原文 + 法条双引用）', 'Pod2 · 可信校验&隐私专员', async () => verify({ findings, text, facts: ruleResult.facts }));
+  const trust = await mark('可信校验（原文 + 法条双引用）', 'Pod2 · 可信校验&隐私专员', async () => verify({ findings, text, facts: ruleResult.facts, clauses }));
   // 8 类事实：规则已抽到的优先，模型只补空缺（仅展示，不参与规则判定）
   const factsAI = await mark('关键条款抽取（模型补抽）', 'Pod2 · 提示词&Agent开发', () => extractFactsWithAI({ clauses, facts: ruleResult.facts }));
-  const facts = factsAI.facts;
-  const score = Number(trust.findings.reduce((sum, f) => sum + (SEVERITY_SCORE[f.severity] || 1), 0).toFixed(1));
+  const facts = maskPiiDeep(factsAI.facts);
+  const score = Number(
+    trust.findings
+      .filter((f) => f.status !== 'rejected')
+      .reduce((sum, f) => sum + (SEVERITY_SCORE[f.severity] || 1), 0)
+      .toFixed(1)
+  );
   const isLease = looksLikeLease(text);
   const grade = isLease ? ruleResult.grade : { level: '?', label: '未识别为住房租赁合同（缺少租赁/租金/押金等要素）', color: '#6b7789' };
   const structured = /第\s*[0-9一二三四五六七八九十百两]{1,6}\s*条/.test(text) || clauses.length >= 4;
@@ -123,9 +128,20 @@ async function runReal(req) {
   }
   notices.push('结果基于规则库 + 法条检索，规则命中仅代表「值得核对」，不构成法律结论。');
 
+  const safeFilename = maskPii(req.filename);
+  const safeNotices = notices.map((n) => maskPii(n));
+  const safeClauses = clauses.map(({ id, heading, title, start, end }) => ({
+    id,
+    heading: maskPii(heading),
+    title: maskPii(title || ''),
+    start,
+    end
+  }));
+  const kb = kbMeta();
+  const rulesCount = loadRules().rules.length;
   const stats = { ...trust.stats, score: isLease ? score : 0, merged: merged.stats };
   const assembled = await mark('生成避坑报告', 'Pod2 · 报告生成工程师', async () =>
-    buildReport({ document: { ...req, text, clauses, filename: req.filename, engine: 'pod2-text', charset: 'utf-8', pageCount: req.pageCount || 1 }, findings: trust.findings, stats: { ...stats, ruleCount: loadRules().rules.length, model: llm.model }, facts, grade, notices })
+    buildReport({ document: { ...req, text, clauses: safeClauses, filename: safeFilename, engine: 'pod2-text', charset: 'utf-8', pageCount: req.pageCount || 1 }, findings: trust.findings, stats: { ...stats, ruleCount: rulesCount, model: llm.model }, facts, grade, notices: safeNotices })
   );
 
   const payload = {
@@ -136,21 +152,28 @@ async function runReal(req) {
     mode: 'real',
     timing: { totalMs: 0, budgetMs: timeoutMs(), stages },
     document: {
-      filename: req.filename,
+      filename: safeFilename,
       engine: 'pod2-text',
       charset: 'utf-8',
       pageCount: req.pageCount || 1,
       chars: text.length,
-      clauses: clauses.map(({ id, heading, title, start, end }) => ({ id, heading, title: title || '', start, end })),
+      clauses: safeClauses,
       text: maskPii(text)
     },
-    findings: trust.findings.map((f) => ({ ...f, evidence: maskPii(f.evidence), plain: maskPii(f.plain), why: maskPii(f.why), fix: maskPii(f.fix) })),
+    findings: trust.findings.map((f) => ({
+      ...f,
+      clauseHeading: maskPii(f.clauseHeading),
+      evidence: maskPii(f.evidence),
+      plain: maskPii(f.plain),
+      why: maskPii(f.why),
+      fix: maskPii(f.fix)
+    })),
     facts,
     grade,
     score: isLease ? score : 0,
     stats,
-    notices,
-    knowledge: kbMeta(),
+    notices: safeNotices,
+    knowledge: kb,
     report: maskPii(assembled.markdown)
   };
   payload.timing.totalMs = Date.now() - started;
@@ -163,18 +186,28 @@ async function runReal(req) {
     requestId: payload.requestId,
     contract: CONTRACT_VERSION,
     service: SERVICE_NAME + '@' + SERVICE_VERSION,
+    versions: {
+      contract: CONTRACT_VERSION,
+      service: SERVICE_VERSION,
+      trust: TRUST_VERSION,
+      kb: kb.meta?.name || 'unknown',
+      kbSize: kb.size,
+      rules: rulesCount
+    },
     inputSha1: sha1(text),
-    filename: req.filename,
+    filename: safeFilename,
     engine: 'pod2-text',
     chars: text.length,
     clauses: clauses.length,
     findings: payload.stats.total,
     verified: payload.stats.verified,
     needsReview: payload.stats.needsReview,
+    rejected: payload.stats.rejected,
     pendingExpertReview: payload.stats.pendingExpertReview,
     model: llm.model || 'offline-rules',
     piiMasked: true,
-    ms: payload.timing.totalMs
+    ms: payload.timing.totalMs,
+    stageMs: stages.map((s) => ({ name: s.name, ms: s.ms }))
   });
   return payload;
 }

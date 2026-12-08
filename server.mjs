@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { review } from './src/pipeline.mjs';
 import { loadKb, kbMeta } from './src/pod2/kb.mjs';
 import { loadRules } from './src/pod2/agent.mjs';
-import { readAudit } from './src/pod2/trust.mjs';
+import { readAudit, sanitizeLog } from './src/pod2/trust.mjs';
 import { SYSTEM_PROMPT } from './src/pod2/prompts.mjs';
 import { llmConfig } from './src/pod2/llm.mjs';
 import { dependencyReport } from './src/deps.mjs';
@@ -151,7 +151,8 @@ const server_ = http.createServer(async (req, res) => {
     }
     return send(res, 200, fs.readFileSync(file), { 'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream' });
   } catch (error) {
-    return send(res, 500, { error: error.message, hint: '查看终端日志获取堆栈' });
+    console.error(sanitizeLog(error && (error.stack || error.message) ? error.stack || error.message : String(error), { singleLine: false }));
+    return send(res, 500, { error: sanitizeLog(error.message), hint: '查看终端日志获取堆栈' });
   }
 });
 

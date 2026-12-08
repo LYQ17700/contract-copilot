@@ -28,7 +28,7 @@ export function buildReport({ document: doc, findings, stats, facts, grade, noti
   md.push('- 生成时间：' + new Date().toLocaleString('zh-CN', { hour12: false }));
   md.push('- 风险总评：**' + grade.level + ' · ' + grade.label + '**（风险分 ' + stats.score + '）');
   md.push('- 命中风险条款：' + findings.length + ' 处（高 ' + findings.filter((f) => f.severity === 'high').length + ' / 中 ' + findings.filter((f) => f.severity === 'mid').length + ' / 低 ' + findings.filter((f) => f.severity === 'low').length + '）');
-  md.push('- 可信校验：' + stats.verified + ' 处已通过「原文引用 + 法条引用」双校验，' + stats.needsReview + ' 处待人工复核');
+  md.push('- 可信校验：' + stats.verified + ' 处已通过「原文引用 + 法条引用」双校验，' + stats.needsReview + ' 处待人工复核' + (stats.rejected ? '，' + stats.rejected + ' 处已拦截' : ''));
   md.push('');
   md.push('## 一、关键条款抽取');
   md.push('');
@@ -58,7 +58,13 @@ export function buildReport({ document: doc, findings, stats, facts, grade, noti
     finding.citations.forEach((c) => {
       md.push('  - ' + c.entry.source + ' ' + c.entry.article + '（' + c.entry.topic + '；检索方式：' + (c.via === 'rule' ? '规则绑定' : 'BM25 语义检索') + (c.entry.review === 'pending' ? '；⚠ 法条序号待专家复核' : '') + '）');
     });
-    if (finding.status !== 'verified') md.push('  - ⚠ 可信校验未通过，需人工复核');
+    if (finding.status === 'rejected') {
+      const reasonText = finding.checks?.reasons?.length ? '（原因：' + finding.checks.reasons.join('、') + '）' : '';
+      md.push('  - ⛔ 可信校验已拦截，不作为结论使用' + reasonText);
+    } else if (finding.status !== 'verified') {
+      const reasonText = finding.checks?.reasons?.length ? '（原因：' + finding.checks.reasons.join('、') + '）' : '';
+      md.push('  - ⚠ 可信校验未通过，需人工复核' + reasonText);
+    }
   }
   md.push('');
   md.push('## 三、按类别汇总');
@@ -74,6 +80,7 @@ export function buildReport({ document: doc, findings, stats, facts, grade, noti
   md.push('');
   if (stats.pendingExpertReview.length) md.push('- 以下法条条号尚未由共享资源池的法学专家复核：' + stats.pendingExpertReview.join('、'));
   if (stats.needsReview) md.push('- ' + stats.needsReview + ' 条命中结果未通过自动校验，已标记为待人工复核，不作为结论使用。');
+  if (stats.rejected) md.push('- ' + stats.rejected + ' 条疑似编造或双引用严重异常的结果已被可信校验拦截，不计入风险分且不作为结论使用。');
   (notices || []).forEach((n) => md.push('- 提示：' + n));
   md.push('- 本报告为产品演示输出，基于规则库 + 检索增强生成，不构成法律意见；重大合同请咨询执业律师。');
   md.push('');

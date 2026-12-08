@@ -1,8 +1,8 @@
 {
   "summary": {
-    "generatedAt": "2026-12-02T10:07:43.477Z",
-    "runId": "20261202100743-fbbir",
-    "requestId": "spotcheck-1796206063366",
+    "generatedAt": "2026-12-08T03:12:52.785Z",
+    "runId": "20261208031252-xst5a",
+    "requestId": "spotcheck-1796699572674",
     "totalFindings": 28,
     "sampled": 10,
     "passed": 10,

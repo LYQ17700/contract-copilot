@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T10:07:35.751Z",
+  "generatedAt": "2026-12-08T03:12:50.614Z",
   "base": {
     "backend": "http://127.0.0.1:5180",
     "pod2": "http://127.0.0.1:5182",
@@ -19,12 +19,12 @@
     {
       "name": "POST /api/v1/documents 收文本 → 201",
       "ok": true,
-      "detail": "doc_20261202100735-47ffeb"
+      "detail": "doc_20261208030152-d38924"
     },
     {
       "name": "POST /:id/analyze 端到端 → 200",
       "ok": true,
-      "detail": "200 20261202100735-r30nq"
+      "detail": "200 20261208031250-ones0"
     },
     {
       "name": "Pod2 真实结果透传：28 命中 / D / 28 校验",
@@ -34,7 +34,7 @@
     {
       "name": "报告正文随链路返回",
       "ok": true,
-      "detail": "13014 字"
+      "detail": "13338 字"
     },
     {
       "name": "后端步骤里出现 Pod2 风险识别",
@@ -44,12 +44,12 @@
     {
       "name": "Pod2 侧审计能对上本次 runId",
       "ok": true,
-      "detail": "srv-1796206055953"
+      "detail": "srv-1796699570801"
     },
     {
       "name": "5190 把 /api/v1/documents 代理到后端",
       "ok": true,
-      "detail": "doc_20261202100735-47ffeb"
+      "detail": "doc_20261208030152-d38924"
     },
     {
       "name": "5190 代理链路也拿到 Pod2 结果",
@@ -67,13 +67,13 @@
     },
     "create": {
       "status": 201,
-      "id": "doc_20261202100735-47ffeb",
-      "deduped": false
+      "id": "doc_20261208030152-d38924",
+      "deduped": true
     },
     "analyze": {
       "status": 200,
-      "runId": "20261202100735-r30nq",
-      "requestId": "srv-1796206055953",
+      "runId": "20261208031250-ones0",
+      "requestId": "srv-1796699570801",
       "grade": "D",
       "findings": 28,
       "verified": 28,
@@ -88,14 +88,14 @@
       ]
     },
     "audit": {
-      "runId": "20261202100735-r30nq",
-      "requestId": "srv-1796206055953",
+      "runId": "20261208031250-ones0",
+      "requestId": "srv-1796699570801",
       "findings": 28,
-      "ms": 93
+      "ms": 47
     },
     "proxy": {
       "status": 200,
-      "runId": "20261202100736-yb8yq",
+      "runId": "20261208031250-98rg5",
       "findings": 28,
       "grade": "D"
     }

@@ -190,10 +190,17 @@ function renderFindings(result) {
     pair('为什么是坑', finding.why);
     pair('建议改法', finding.fix);
     card.appendChild(dl);
-    if (finding.status !== 'verified') {
+    if (finding.status === 'rejected') {
+      const warn = h('div');
+      warn.appendChild(h('span', 'badge warn', '已拦截'));
+      const reasons = finding.checks && finding.checks.reasons && finding.checks.reasons.length ? '（' + finding.checks.reasons.join('、') + '）' : '';
+      warn.appendChild(h('span', ' cites', ' 双引用校验判定不可信，已拦截且不计入风险分' + reasons + '。'));
+      card.appendChild(warn);
+    } else if (finding.status !== 'verified') {
       const warn = h('div');
       warn.appendChild(h('span', 'badge warn', '待人工复核'));
-      warn.appendChild(h('span', ' cites', ' 自动校验未能确认原文引用，不作为结论。'));
+      const reasons = finding.checks && finding.checks.reasons && finding.checks.reasons.length ? '（' + finding.checks.reasons.join('、') + '）' : '';
+      warn.appendChild(h('span', ' cites', ' 自动校验未能完全确认原文与法条引用，不作为结论' + reasons + '。'));
       card.appendChild(warn);
     }
     const cites = h('ul', 'cites');

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T15:58:53.662Z",
+  "generatedAt": "2026-12-08T03:00:43.053Z",
   "mode": "rules-only",
   "summary": {
     "cases": 70,
@@ -39,7 +39,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 17
+      "ms": 20
     },
     {
       "id": "pos-02",
@@ -60,7 +60,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 4
+      "ms": 6
     },
     {
       "id": "pos-03",
@@ -81,7 +81,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "pos-04",
@@ -104,7 +104,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 3
+      "ms": 4
     },
     {
       "id": "pos-05",
@@ -125,7 +125,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "pos-06",
@@ -148,7 +148,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 3
+      "ms": 4
     },
     {
       "id": "pos-07",
@@ -171,7 +171,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "pos-08",
@@ -194,7 +194,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "neg-01",
@@ -228,7 +228,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-03",
@@ -245,7 +245,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-04",
@@ -262,7 +262,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-05",
@@ -296,7 +296,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-07",
@@ -313,7 +313,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "edge-01",
@@ -364,7 +364,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 1
     },
     {
       "id": "ref-pos",
@@ -414,7 +414,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 35
+      "ms": 57
     },
     {
       "id": "ref-neg",
@@ -452,7 +452,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-10",
@@ -473,7 +473,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-11",
@@ -494,7 +494,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-12",
@@ -515,7 +515,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-13",
@@ -557,7 +557,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "pos-15",
@@ -599,7 +599,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "neg-08",
@@ -633,7 +633,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "neg-10",
@@ -650,7 +650,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-11",
@@ -667,7 +667,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-12",
@@ -769,7 +769,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "neg-18",
@@ -786,7 +786,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-19",
@@ -803,7 +803,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "neg-20",
@@ -909,7 +909,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-18",
@@ -930,7 +930,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 3
     },
     {
       "id": "pos-19",
@@ -951,7 +951,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-20",
@@ -972,7 +972,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-21",
@@ -1016,7 +1016,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 3
+      "ms": 4
     },
     {
       "id": "pos-23",
@@ -1079,7 +1079,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-26",
@@ -1121,7 +1121,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-28",
@@ -1142,7 +1142,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "pos-29",
@@ -1165,7 +1165,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "pos-30",
@@ -1188,7 +1188,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 4
     },
     {
       "id": "pos-31",
@@ -1211,7 +1211,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "pos-32",
@@ -1257,7 +1257,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 4
     },
     {
       "id": "pos-34",
@@ -1280,7 +1280,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 3
     },
     {
       "id": "edge-04",
@@ -1297,7 +1297,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "edge-05",
@@ -1314,7 +1314,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 2
+      "ms": 1
     },
     {
       "id": "edge-06",
@@ -1331,7 +1331,7 @@
         "miss": []
       },
       "verifyRatio": 1,
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "edge-07",
