@@ -1,0 +1,265 @@
+{
+  "schema_version": "tenant-report-input.v1",
+  "run_id": "DEMO-TENANT-001",
+  "mode": "mock",
+  "perspective": "tenant",
+  "contract": {
+    "id": "mock-contract-001",
+    "name": "模拟住宅租赁合同",
+    "type": "residential_lease",
+    "source_id": "mock-text-001",
+    "text_version": "mock-text-v1",
+    "offset_unit": "utf16_code_unit",
+    "text": "模拟住宅租赁合同\n第一条 甲方为演示出租方，乙方为演示承租方。本合同用于住宅租赁演示，不记载真实身份和房屋地址。\n第二条 租赁期限自2027年1月1日起至2027年12月31日止。\n第三条 月租金为人民币2500元，乙方应于每月5日前支付当月租金。\n第四条 押金为人民币5000元。合同终止后，押金由甲方视情况退还，具体退还时间另行协商。\n第五条 租赁期间，房屋及附属设施发生任何损坏，均由乙方负责维修并承担费用。\n第六条 电费按甲方通知的标准结算，甲方可根据情况调整。\n第七条 乙方提前退租，应向甲方支付两个月租金作为违约金。甲方可随时解除合同，提前三日通知乙方即可，且无需补偿。\n第八条 本合同其他未约定事项，由双方另行协商并以书面形式确认。"
+  },
+  "analysis": {
+    "status": "completed",
+    "scope": "本 JSON 中的虚构合同全文及四项预设风险；仅完成模拟数据组装，未执行 OCR、Agent、RAG 或真实合同审核。",
+    "warnings": [
+      "合同、关键事实、解释、风险等级和建议均为预设演示数据。",
+      "未提供法律依据，四项风险判断均待复核。",
+      "没有 PDF 页码或页面坐标，仅提供模拟文本定位。"
+    ]
+  },
+  "key_facts": [
+    {
+      "id": "F001",
+      "label": "租赁期限",
+      "value": {
+        "start_date": "2027-01-01",
+        "end_date": "2027-12-31"
+      },
+      "unit": null,
+      "display_value": "2027-01-01 至 2027-12-31",
+      "status": "extracted",
+      "evidence": {
+        "quote": "租赁期限自2027年1月1日起至2027年12月31日止。",
+        "clause_id": "第二条",
+        "page": null,
+        "start": 61,
+        "end": 90,
+        "text_version": "mock-text-v1"
+      }
+    },
+    {
+      "id": "F002",
+      "label": "月租金",
+      "value": 2500,
+      "unit": "CNY/month",
+      "display_value": "2,500 元／月",
+      "status": "extracted",
+      "evidence": {
+        "quote": "月租金为人民币2500元，乙方应于每月5日前支付当月租金。",
+        "clause_id": "第三条",
+        "page": null,
+        "start": 95,
+        "end": 124,
+        "text_version": "mock-text-v1"
+      }
+    },
+    {
+      "id": "F003",
+      "label": "付款时间",
+      "value": "每月5日前支付当月租金",
+      "unit": null,
+      "display_value": "每月 5 日前支付当月租金",
+      "status": "extracted",
+      "evidence": {
+        "quote": "月租金为人民币2500元，乙方应于每月5日前支付当月租金。",
+        "clause_id": "第三条",
+        "page": null,
+        "start": 95,
+        "end": 124,
+        "text_version": "mock-text-v1"
+      }
+    },
+    {
+      "id": "F004",
+      "label": "押金",
+      "value": 5000,
+      "unit": "CNY",
+      "display_value": "5,000 元；退还条件、具体退还时间不明确",
+      "status": "extracted",
+      "evidence": {
+        "quote": "押金为人民币5000元。合同终止后，押金由甲方视情况退还，具体退还时间另行协商。",
+        "clause_id": "第四条",
+        "page": null,
+        "start": 129,
+        "end": 169,
+        "text_version": "mock-text-v1"
+      }
+    },
+    {
+      "id": "F005",
+      "label": "维修承担",
+      "value": "房屋及附属设施发生任何损坏均由乙方负责",
+      "unit": null,
+      "display_value": "所有损坏均约定由承租者维修并付费",
+      "status": "extracted",
+      "evidence": {
+        "quote": "租赁期间，房屋及附属设施发生任何损坏，均由乙方负责维修并承担费用。",
+        "clause_id": "第五条",
+        "page": null,
+        "start": 174,
+        "end": 207,
+        "text_version": "mock-text-v1"
+      }
+    },
+    {
+      "id": "F006",
+      "label": "电费结算",
+      "value": "按甲方通知标准结算并可调整",
+      "unit": null,
+      "display_value": "按出租方通知标准结算，未写具体单价及调价规则",
+      "status": "extracted",
+      "evidence": {
+        "quote": "电费按甲方通知的标准结算，甲方可根据情况调整。",
+        "clause_id": "第六条",
+        "page": null,
+        "start": 212,
+        "end": 235,
+        "text_version": "mock-text-v1"
+      }
+    },
+    {
+      "id": "F007",
+      "label": "承租者提前退租",
+      "value": {
+        "rent_months": 2
+      },
+      "unit": "month_rent",
+      "display_value": "约定支付两个月租金作为违约金",
+      "status": "extracted",
+      "evidence": {
+        "quote": "乙方提前退租，应向甲方支付两个月租金作为违约金。甲方可随时解除合同，提前三日通知乙方即可，且无需补偿。",
+        "clause_id": "第七条",
+        "page": null,
+        "start": 240,
+        "end": 291,
+        "text_version": "mock-text-v1"
+      }
+    },
+    {
+      "id": "F008",
+      "label": "出租方提前解约",
+      "value": "提前三日通知即可且无需补偿",
+      "unit": null,
+      "display_value": "可随时解除，提前三日通知且无需补偿",
+      "status": "extracted",
+      "evidence": {
+        "quote": "乙方提前退租，应向甲方支付两个月租金作为违约金。甲方可随时解除合同，提前三日通知乙方即可，且无需补偿。",
+        "clause_id": "第七条",
+        "page": null,
+        "start": 240,
+        "end": 291,
+        "text_version": "mock-text-v1"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "R001",
+      "category": "deposit",
+      "title": "押金退还条件和时间不明确",
+      "severity": "medium",
+      "evidence": {
+        "quote": "押金为人民币5000元。合同终止后，押金由甲方视情况退还，具体退还时间另行协商。",
+        "clause_id": "第四条",
+        "page": null,
+        "start": 129,
+        "end": 169,
+        "text_version": "mock-text-v1"
+      },
+      "plain_explanation": "合同写了要交多少押金，却把是否退还、何时退还留给出租方决定和后续协商。你现在无法仅凭这段话确定退租后的退款安排。",
+      "possible_impact": "退租后可能需要反复催问退款；双方也可能对哪些情况可以扣押金、应扣多少产生争议。",
+      "suggestion": "签约前与出租方写明押金退还期限、可扣款项目、扣款凭据和结算方式，并把协商结果写入合同或双方确认的补充条款。",
+      "legal_references": [],
+      "validation": {
+        "quote_match": "matched",
+        "legal_status": "not_provided",
+        "review_status": "pending",
+        "review_reason": "尚未接入 RAG 和可信校验服务，未提供法律依据，风险判断和建议均待复核。",
+        "checked_by": "fixture_string_check_only"
+      }
+    },
+    {
+      "id": "R002",
+      "category": "repair",
+      "title": "维修费用全部由承租者承担",
+      "severity": "medium",
+      "evidence": {
+        "quote": "租赁期间，房屋及附属设施发生任何损坏，均由乙方负责维修并承担费用。",
+        "clause_id": "第五条",
+        "page": null,
+        "start": 174,
+        "end": 207,
+        "text_version": "mock-text-v1"
+      },
+      "plain_explanation": "这段话把所有损坏的维修和费用都交给你，没有区分交房前已有的问题、设施老化，以及使用不当造成的损坏。",
+      "possible_impact": "即使某项设施在入住前就有问题，或损坏原因存在争议，你也可能被要求先承担维修费用。",
+      "suggestion": "签约前记录并确认房屋和设施现状，分别约定原有故障、正常使用损耗及人为损坏的维修责任，并明确报修流程、费用确认方式和紧急情况的处理办法。",
+      "legal_references": [],
+      "validation": {
+        "quote_match": "matched",
+        "legal_status": "not_provided",
+        "review_status": "pending",
+        "review_reason": "尚未接入 RAG 和可信校验服务，未提供法律依据，风险判断和建议均待复核。",
+        "checked_by": "fixture_string_check_only"
+      }
+    },
+    {
+      "id": "R003",
+      "category": "termination",
+      "title": "提前解约的约定明显偏向出租方",
+      "severity": "high",
+      "evidence": {
+        "quote": "乙方提前退租，应向甲方支付两个月租金作为违约金。甲方可随时解除合同，提前三日通知乙方即可，且无需补偿。",
+        "clause_id": "第七条",
+        "page": null,
+        "start": 240,
+        "end": 291,
+        "text_version": "mock-text-v1"
+      },
+      "plain_explanation": "你提前退租需要承担两个月租金的违约金，而出租方可以只提前三日通知就解除合同且无需补偿。双方提前结束租赁的条件和负担差异较大。",
+      "possible_impact": "你可能在很短时间内被要求搬离，并自行承担临时住宿、搬家和重新找房的安排；若由你提前退租，还会面临约定的违约金。",
+      "suggestion": "优先与出租方明确双方可以提前解约的具体情形、合理通知期限、交接安排、剩余租金与押金结算，以及双方的违约责任。若对条款效力或责任金额有疑问，请进一步复核。",
+      "legal_references": [],
+      "validation": {
+        "quote_match": "matched",
+        "legal_status": "not_provided",
+        "review_status": "pending",
+        "review_reason": "尚未接入 RAG 和可信校验服务，未提供法律依据，风险判断和建议均待复核。",
+        "checked_by": "fixture_string_check_only"
+      }
+    },
+    {
+      "id": "R004",
+      "category": "utility",
+      "title": "电费标准与调价规则不明确",
+      "severity": "medium",
+      "evidence": {
+        "quote": "电费按甲方通知的标准结算，甲方可根据情况调整。",
+        "clause_id": "第六条",
+        "page": null,
+        "start": 212,
+        "end": 235,
+        "text_version": "mock-text-v1"
+      },
+      "plain_explanation": "合同没有写清电费单价、计量方式和调价条件。仅按出租方通知收费，你较难在签约时估算支出和核对账单。",
+      "possible_impact": "入住后可能收到超出预期的电费账单，也可能因为没有明确计量与收费依据而难以核对费用。",
+      "suggestion": "签约前写清电费计价依据、计量方式、结算周期、是否另有附加费用，以及价格调整条件和通知方式，并约定可以核对的账单或凭据。",
+      "legal_references": [],
+      "validation": {
+        "quote_match": "matched",
+        "legal_status": "not_provided",
+        "review_status": "pending",
+        "review_reason": "尚未接入 RAG 和可信校验服务，未提供法律依据，风险判断和建议均待复核。",
+        "checked_by": "fixture_string_check_only"
+      }
+    }
+  ],
+  "privacy": {
+    "status": "synthetic_no_real_pii",
+    "notes": "仅使用虚构称谓，不含真实身份或地址；未运行真实 maskPii 服务，不能视为脱敏能力已验收。"
+  }
+}
