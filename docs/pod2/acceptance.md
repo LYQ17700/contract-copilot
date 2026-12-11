@@ -39,7 +39,7 @@
 | 1 | API 契约 | `POST /api/analyze` 对 txt/粘贴返回 200；schema 校验通过 | ✅ 通过 | `contract.md`、23 项测试 | 胡楠 |
 | 2 | 基线命中 | 含坑 26–30；规范 0；非合同 0 | ✅ 通过（28 / 0 / 0） | `evidence/e2e-three-links.md` | 黄嘉镇（规则库） |
 | 3 | 双引用 | 100% findings ≥1 法条；原文逐字匹配 100% 或降级有理由 | ✅ 通过（28/28 verified） | `spotcheck-10.json` | 汤丰睿 / 肖启阳 |
-| 4 | 法条复核 | 6 条 `pending` 全部有结论或明确披露 | ⏳ 待补 | 需 `docs/pod2/kb-review.md` | 汤丰睿 / 肖启阳 |
+| 4 | 法条复核 | 6 条 `pending` 全部有结论或明确披露 | ✅ 已披露（组内初核完成，8 条 pending 待专家终审） | `docs/pod2/kb-review.md` | 汤丰睿 / 肖启阳 |
 | 5 | 5 合同基线 | 5 份入库、双人标注、误报 ≤1/份 | ⏳ 待补 | 需 `baseline.json` + 标注表 | 汤丰睿 |
 | 6 | 隐私 | 报告 / result.json / audit / 日志 PII 扫描 0 命中 | ◐ 部分：报告与正文脱敏已单测验证，审计不含正文；4 处全量扫描待补 | `contract.test.mjs` PII 用例 | 汤丰睿 |
 | 7 | 报告与 UI | 报告在 UI 渲染；审计页有记录；待复核可筛选 | ◐ 部分：5190 页面、`/api` 代理、报告下载、审计记录全通；**截图待补**（本机无 Chrome/Playwright） | 两条 e2e 证据 | 唐佳烨 / 胡楠 |
